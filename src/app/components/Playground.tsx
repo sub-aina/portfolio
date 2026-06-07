@@ -1,0 +1,63 @@
+import { useEffect, useRef, useState } from "react"
+import "../../styles/playground.css"
+import "../../styles/projects-workbench.css"
+import Workbench from "../stamps/Workbench"
+
+export function Playground() {
+  const inkRef = useRef<HTMLDivElement>(null)
+  const [showWorkbench, setShowWorkbench] = useState(false)
+
+  useEffect(() => {
+    const ink = inkRef.current
+    if (!ink) return
+    const wrap = ink.querySelector(".wrap") as HTMLElement
+    if (!wrap) return
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (prefersReduced) {
+      setShowWorkbench(true)
+      return
+    }
+
+    ink.style.setProperty("--ix", "57%")
+    ink.style.setProperty("--iy", "54px")
+    ink.classList.add("on")
+    wrap.style.transition = "none"
+    wrap.style.transform = "scale(13)"
+
+    void ink.offsetWidth
+
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        wrap.style.transition = "transform 1.05s cubic-bezier(.5,0,.15,1)"
+        wrap.style.transform = "scale(0)"
+      })
+    )
+
+    const timer = setTimeout(() => {
+      ink.classList.remove("on")
+      setShowWorkbench(true)
+    }, 1200)
+    return () => clearTimeout(timer)
+  }, [])
+
+  if (showWorkbench) {
+    return <Workbench />
+  }
+
+  return (
+    <>
+      <div className="pg-ink" ref={inkRef}>
+        <div className="wrap">
+          <div className="b" />
+        </div>
+      </div>
+      <svg width="0" height="0" style={{ position: "absolute" }}>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b" />
+          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" />
+        </filter>
+      </svg>
+    </>
+  )
+}
