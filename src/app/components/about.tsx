@@ -159,20 +159,44 @@ function PanelHead({ label }: { label: string }) {
 function PixelAvatar() {
   return (
     <svg width="64" height="72" viewBox="0 0 48 56" style={{ imageRendering:"pixelated" }}>
-      <rect x="12" y="1"  width="24" height="6"  fill="#1a1a1a"/>
-      <rect x="8"  y="5"  width="32" height="5"  fill="#1a1a1a"/>
-      <rect x="10" y="10" width="28" height="20" fill="#fdbcb4"/>
-      <rect x="15" y="15" width="5"  height="5"  fill="#fff"/>
-      <rect x="28" y="15" width="5"  height="5"  fill="#fff"/>
-      <rect x="16" y="16" width="3"  height="3"  fill="#2a2a2a"/>
-      <rect x="29" y="16" width="3"  height="3"  fill="#2a2a2a"/>
-      <rect x="17" y="24" width="14" height="2"  fill="#c06060"/>
-      <rect x="20" y="30" width="8"  height="4"  fill="#fdbcb4"/>
-      <rect x="10" y="34" width="28" height="18" fill="#2255aa"/>
-      <rect x="2"  y="34" width="8"  height="14" fill="#2255aa"/>
-      <rect x="38" y="34" width="8"  height="14" fill="#2255aa"/>
-      <rect x="2"  y="48" width="8"  height="6"  fill="#fdbcb4"/>
-      <rect x="38" y="48" width="8"  height="6"  fill="#fdbcb4"/>
+      {/* hair back */}
+      <rect x="8"  y="1"  width="32" height="4"  fill="#3a1a1a"/>
+      <rect x="6"  y="5"  width="36" height="6"  fill="#3a1a1a"/>
+      <rect x="4"  y="10" width="8"  height="24" fill="#3a1a1a"/>
+      <rect x="36" y="10" width="8"  height="24" fill="#3a1a1a"/>
+      {/* hair sides longer */}
+      <rect x="4"  y="30" width="6"  height="10" fill="#3a1a1a"/>
+      <rect x="38" y="30" width="6"  height="10" fill="#3a1a1a"/>
+      {/* face */}
+      <rect x="12" y="10" width="24" height="22" fill="#ffe0bd"/>
+      {/* eyes */}
+      <rect x="16" y="16" width="5"  height="4"  fill="#fff"/>
+      <rect x="27" y="16" width="5"  height="4"  fill="#fff"/>
+      <rect x="17" y="17" width="3"  height="3"  fill="#1a1a1a"/>
+      <rect x="28" y="17" width="3"  height="3"  fill="#1a1a1a"/>
+      {/* blush */}
+      <rect x="13" y="22" width="3"  height="2"  fill="#ffb3c6" opacity="0.6"/>
+      <rect x="32" y="22" width="3"  height="2"  fill="#ffb3c6" opacity="0.6"/>
+      {/* mouth */}
+      <rect x="21" y="26" width="6"  height="2"  fill="#c06060"/>
+      {/* neck */}
+      <rect x="20" y="32" width="8"  height="4"  fill="#ffe0bd"/>
+      {/* top */}
+      <rect x="10" y="36" width="28" height="8"  fill="#ff6eb4"/>
+      <rect x="6"  y="36" width="4"  height="10" fill="#ff6eb4"/>
+      <rect x="38" y="36" width="4"  height="10" fill="#ff6eb4"/>
+      {/* skirt */}
+      <rect x="8"  y="44" width="32" height="6"  fill="#3a2470"/>
+      <rect x="6"  y="48" width="36" height="4"  fill="#3a2470"/>
+      {/* legs */}
+      <rect x="16" y="52" width="6"  height="4"  fill="#ffe0bd"/>
+      <rect x="26" y="52" width="6"  height="4"  fill="#ffe0bd"/>
+      {/* shoes */}
+      <rect x="14" y="52" width="10" height="4"  fill="#1a1a1a"/>
+      <rect x="24" y="52" width="10" height="4"  fill="#1a1a1a"/>
+      {/* hair bow */}
+      <rect x="8"  y="8"  width="4"  height="3"  fill="#ff6eb4"/>
+      <rect x="10" y="7"  width="2"  height="2"  fill="#ff6eb4"/>
     </svg>
   );
 }

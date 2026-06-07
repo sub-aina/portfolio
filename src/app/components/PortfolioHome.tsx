@@ -180,7 +180,7 @@ function Card({ num, label, desc, img, accent, tag, href, delay, onNavigate }: {
           />
         </div>
         <div style={{ ...pixel, fontSize:12, color:"#1a1a1a", lineHeight:1.5 }}>{label}</div>
-        <div style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.5)", lineHeight:1.7, flex:1 }}>{desc}</div>
+        <div style={{ ...mono, fontSize:11, color:"rgba(26,26,26,0.7)", lineHeight:1.7, flex:1 }}>{desc}</div>
         <div style={{ ...mono, fontSize:9.5, color:"#1a1a1a", borderTop:"1.5px solid rgba(26,26,26,0.1)", paddingTop:7, letterSpacing:"0.15em", opacity: hov ? 1 : 0.3, transition:"opacity 0.2s" }}>
           EXPLORE →
         </div>
@@ -450,13 +450,13 @@ export default function SubainaHome() {
         {/* ── TOP BAR ── */}
         <div style={{ flexShrink:0, height:42, borderBottom:"1.5px solid rgba(26,26,26,0.1)", display:"flex", alignItems:"center", justifyContent:"space-between", paddingLeft:32, paddingRight:28, zIndex:10, animation:"fadein 0.4s ease both" }}>
           <div style={{ display:"flex", alignItems:"center", gap:20 }}>
-            <span style={{ ...pixel, fontSize:8, color:"#1a1a1a", letterSpacing:"0.1em" }}>SM</span>
+            <span style={{ ...pixel, fontSize:10, color:"#1a1a1a", letterSpacing:"0.1em" }}>SM</span>
             <div style={{ width:1, height:14, background:"rgba(26,26,26,0.15)" }}/>
            
             <a href="/resume.pdf" download style={{ ...mono, fontSize:9, color:"#1a1a1a", letterSpacing:"0.08em", textDecoration:"none", fontWeight:700, background:"#f5c518", border:"1.5px solid #1a1a1a", padding:"3px 10px", boxShadow:"2px 2px 0 #1a1a1a" }}>📄 RESUME</a>
           </div>
           <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-            <span style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.38)" }}>subainamonib3@gmail.com</span>
+            <span style={{ ...mono, fontSize:12, color:"rgba(26,26,26,0.55)" }}>subainamonib3@gmail.com</span>
             <div style={{ width:1, height:14, background:"rgba(26,26,26,0.15)" }}/>
             <span style={{ ...pixel, fontSize:7, color:"#1a1a1a", letterSpacing:"0.05em" }}><Clock/></span>
           </div>
@@ -467,8 +467,8 @@ export default function SubainaHome() {
 
           {/* LEFT */}
           <div style={{ flex:"0 0 52%", display:"flex", flexDirection:"column", justifyContent:"center", paddingRight:40, borderRight:"1.5px solid rgba(26,26,26,0.08)", gap:0 }}>
-            <div style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.32)", letterSpacing:"0.3em", marginBottom:12, animation:"fadein 0.4s ease 0.1s both" }}>
-              SUBAINA.SURGE.SH
+            <div style={{ ...pixel, fontSize:14, color:"#1a1a1a", letterSpacing:"0.1em", marginBottom:8, animation:"fadein 0.4s ease 0.1s both" }}>
+              SUBAINA MUNIB
             </div>
             <div style={{ ...pixel, fontSize:"clamp(30px,5.2vw,72px)", color:"#1a1a1a", lineHeight:1.05, animation:"fadein 0.5s ease 0.2s both" }}>
               <div>{title1}</div>
@@ -477,7 +477,7 @@ export default function SubainaHome() {
               </div>
             </div>
             <div style={{ height:2, width:56, background:"#f5c518", margin:"16px 0", border:"0.5px solid #1a1a1a", animation:"fadein 0.4s ease 0.3s both" }}/>
-            <div style={{ ...mono, fontSize:11.5, color:"rgba(26,26,26,0.48)", letterSpacing:"0.18em", lineHeight:1.9, animation:"fadein 0.5s ease 0.3s both" }}>
+            <div style={{ ...mono, fontSize:14, color:"rgba(26,26,26,0.75)", letterSpacing:"0.18em", lineHeight:1.9, animation:"fadein 0.5s ease 0.3s both" }}>
               FULL STACK · ML / AI<br/>CS @ FAST-NUCES 
             </div>
 
@@ -506,7 +506,7 @@ export default function SubainaHome() {
 
           {/* RIGHT */}
           <div style={{ flex:1, display:"flex", flexDirection:"column", justifyContent:"center", paddingLeft:28, gap:10 }}>
-            <div style={{ ...mono, fontSize:8.5, color:"rgba(26,26,26,0.28)", letterSpacing:"0.3em", marginBottom:2, animation:"fadein 0.4s ease 0.5s both" }}>
+            <div style={{ ...mono, fontSize:11, color:"rgba(26,26,26,0.55)", letterSpacing:"0.3em", marginBottom:2, animation:"fadein 0.4s ease 0.5s both" }}>
               — SELECT A SECTION
             </div>
             <div style={{ display:"flex", gap:10, height:230 }}>
@@ -532,7 +532,7 @@ export default function SubainaHome() {
                       transform: hov ? "translate(-2px,-2px)" : "none",
                     }}>
                     <div style={{ ...pixel, fontSize:13, color:"#1a1a1a", marginBottom:3 }}>{v}</div>
-                    <div style={{ ...mono, fontSize:8, color:"rgba(26,26,26,0.45)", letterSpacing:"0.12em" }}>{l}</div>
+                    <div style={{ ...mono, fontSize:9, color:"rgba(26,26,26,0.65)", letterSpacing:"0.12em" }}>{l}</div>
                   </div>
                 );
               })}
@@ -545,12 +545,12 @@ export default function SubainaHome() {
         <div style={{ flexShrink:0, height:30, borderTop:"1.5px solid rgba(26,26,26,0.1)", display:"flex", alignItems:"center", overflow:"hidden", zIndex:10, animation:"fadein 0.4s ease 0.5s both" }}>
           <div style={{ display:"flex", whiteSpace:"nowrap", animation:"marquee 30s linear infinite" }}>
             {Array.from({length:2}).map((_,j) => (
-              <span key={j} style={{ ...mono, fontSize:9.5, color:"rgba(26,26,26,0.25)", letterSpacing:"0.12em" }}>
+              <span key={j} style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.45)", letterSpacing:"0.12em" }}>
                 &nbsp;&nbsp;— React &nbsp;— Node.js &nbsp;— FastAPI &nbsp;— MongoDB &nbsp;— Docker &nbsp;— LangChain &nbsp;— RAG &nbsp;— PostgreSQL &nbsp;— Socket.io &nbsp;— Next.js &nbsp;— TypeScript &nbsp;— GitHub Actions &nbsp;— JWT &nbsp;— WebSockets &nbsp;— ChromaDB &nbsp;— Hugging Face &nbsp;— Vercel &nbsp;— Render &nbsp;
               </span>
             ))}
           </div>
-          <div style={{ ...mono, fontSize:9, color:"rgba(26,26,26,0.2)", letterSpacing:"0.15em", flexShrink:0, paddingRight:16 }}>v2.0.27</div>
+          <div style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.4)", letterSpacing:"0.15em", flexShrink:0, paddingRight:16 }}>v2.0.27</div>
         </div>
       </div>
     </>

@@ -293,10 +293,7 @@ export default function Workbench() {
         <div className="pw-info-body">
           {selected ? <Dossier data={data.find((d) => d.id === selected)!} /> : <Registry />}
         </div>
-        <div className="pw-info-foot">
-          <span className="pw-grp">SUBAINA·MUNIB</span>
-          <span className="pw-grp">REGISTRY&nbsp;/&nbsp;v2.6</span>
-        </div>
+      
       </aside>
 
       <main className="pw-desk">

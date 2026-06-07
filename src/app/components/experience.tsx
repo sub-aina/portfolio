@@ -5,8 +5,8 @@ import { motion, AnimatePresence, useDragControls } from "motion/react";
 const FOLDERS = [
   {
     id: "aice",
-    label: "AICE_XPERT_2026.sys",
-    filename: "AICE_XPERT_2026.txt",
+    label: "AICE_XPERT.sys",
+    filename: "AICE_XPERT.txt",
     content: {
       role: "Software Engineer Intern // Jan 2026 – April 2026 (Remote)",
       stack: "Next.js, Express.js, Supabase, NFC, REST APIs, QR Pipelines",
@@ -91,7 +91,7 @@ function TitleBar({ title, onClose, onMinimize, onMaximize, active }) {
           : "#808080",
         color: "#fff",
         fontFamily: "'Courier New', monospace",
-        fontSize: "12px",
+        fontSize: "14px",
         fontWeight: "bold",
         padding: "3px 4px",
         display: "flex",
@@ -106,7 +106,7 @@ function TitleBar({ title, onClose, onMinimize, onMaximize, active }) {
       <div style={{ display: "flex", gap: 2 }}>
         {onMinimize && (
           <button
-            onClick={onMinimize}
+            onClick={(e) => { e.stopPropagation(); onMinimize(e); }}
             style={btnStyle}
             title="Minimize"
           >
@@ -115,7 +115,7 @@ function TitleBar({ title, onClose, onMinimize, onMaximize, active }) {
         )}
         {onMaximize && (
           <button
-            onClick={onMaximize}
+            onClick={(e) => { e.stopPropagation(); onMaximize(e); }}
             style={btnStyle}
             title="Maximize"
           >
@@ -124,8 +124,8 @@ function TitleBar({ title, onClose, onMinimize, onMaximize, active }) {
         )}
         {onClose && (
           <button
-            onClick={onClose}
-            style={{ ...btnStyle, fontWeight: "bold" }}
+            onClick={(e) => { e.stopPropagation(); onClose(e); }}
+            style={{ ...btnStyle, fontWeight: "bold", cursor: "pointer" }}
             title="Close"
           >
             ✕
@@ -137,14 +137,13 @@ function TitleBar({ title, onClose, onMinimize, onMaximize, active }) {
 }
 
 const btnStyle = {
-  width: 18,
-  height: 16,
+  width: 22,
+  height: 18,
   background: "#c0c0c0",
   border: "1.5px solid #000",
   color: "#000",
-  fontSize: "10px",
+  fontSize: "12px",
   fontFamily: "monospace",
-  cursor: "pointer",
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -173,8 +172,8 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
         top: 60 + offsetIndex * 28,
         left: 60 + offsetIndex * 28,
         zIndex,
-        width: 520,
-        maxWidth: "90vw",
+        width: 580,
+        maxWidth: "92vw",
         boxShadow: "4px 4px 0px #000",
         border: "2px solid #000",
         cursor: "default",
@@ -195,10 +194,10 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
         style={{
           background: "#c0c0c0",
           borderBottom: "1.5px solid #808080",
-          padding: "2px 6px",
-          fontSize: 11,
+          padding: "3px 8px",
+          fontSize: 13,
           display: "flex",
-          gap: 16,
+          gap: 18,
           color: "#000",
         }}
       >
@@ -216,35 +215,35 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
       <div
         style={{
           background: "#fff",
-          padding: "14px 16px",
+          padding: "16px 18px",
           color: "#000",
-          fontSize: 12,
-          lineHeight: 1.6,
-          maxHeight: 400,
+          fontSize: 14,
+          lineHeight: 1.7,
+          maxHeight: 420,
           overflowY: "auto",
         }}
       >
-        <div style={{ marginBottom: 8 }}>
+        <div style={{ marginBottom: 10 }}>
           <span style={{ fontWeight: "bold" }}>[ROLE]:</span>{" "}
           {folder.content.role}
         </div>
-        <div style={{ marginBottom: 8 }}>
+        <div style={{ marginBottom: 10 }}>
           <span style={{ fontWeight: "bold" }}>[STACK]:</span>{" "}
           {folder.content.stack}
         </div>
         <div
           style={{
             borderTop: "1px dashed #888",
-            marginBottom: 10,
-            paddingTop: 4,
+            marginBottom: 12,
+            paddingTop: 6,
             color: "#555",
-            fontSize: 11,
+            fontSize: 13,
           }}
         >
           {"─".repeat(60)}
         </div>
         {folder.content.bullets.map((b, i) => (
-          <div key={i} style={{ marginBottom: 10, paddingLeft: 8 }}>
+          <div key={i} style={{ marginBottom: 12, paddingLeft: 10 }}>
             <span style={{ color: "#000" }}>{"* "}</span>
             <span style={{ fontWeight: "bold" }}>{b.title}</span>{" "}
             <span style={{ color: "#222" }}>{b.body}</span>
@@ -257,8 +256,8 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
         style={{
           background: "#c0c0c0",
           borderTop: "1.5px solid #808080",
-          padding: "2px 8px",
-          fontSize: 10,
+          padding: "3px 10px",
+          fontSize: 12,
           color: "#444",
           display: "flex",
           justifyContent: "space-between",
@@ -500,39 +499,39 @@ export default function RetroExperience() {
                 zIndex: 5,
               }}
             >
-              {/* Title Bar */}
-              <div
-                style={{
-                  background: "linear-gradient(to right, #000080, #1084d0)",
-                  color: "#fff",
-                  fontFamily: "'Courier New', monospace",
-                  fontSize: 13,
-                  fontWeight: "bold",
-                  padding: "4px 6px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  borderBottom: "1.5px solid #000",
-                  letterSpacing: 0.5,
-                }}
-              >
-                <span style={{ paddingLeft: 4 }}>
-                  Program Manager – [Experience_Logs]
-                </span>
-                <div style={{ display: "flex", gap: 2 }}>
-                  <button style={btnStyle}>_</button>
-                  <button style={btnStyle}>□</button>
-                  <button style={btnStyle}>✕</button>
-                </div>
-              </div>
+                  {/* Title Bar */}
+                  <div
+                    style={{
+                      background: "linear-gradient(to right, #000080, #1084d0)",
+                      color: "#fff",
+                      fontFamily: "'Courier New', monospace",
+                      fontSize: 15,
+                      fontWeight: "bold",
+                      padding: "5px 8px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      borderBottom: "1.5px solid #000",
+                      letterSpacing: 0.5,
+                    }}
+                  >
+                    <span style={{ paddingLeft: 4 }}>
+                      Program Manager – [Experience_Logs]
+                    </span>
+                    <div style={{ display: "flex", gap: 2 }}>
+                      <button style={btnStyle}>_</button>
+                      <button style={btnStyle}>□</button>
+                      <button style={btnStyle}>✕</button>
+                    </div>
+                  </div>
 
               {/* Menu Strip */}
               <div
                 style={{
                   background: "#c0c0c0",
                   borderBottom: "1.5px solid #808080",
-                  padding: "2px 8px",
-                  fontSize: 12,
+                  padding: "3px 10px",
+                  fontSize: 14,
                   display: "flex",
                   gap: 0,
                   position: "relative",
@@ -548,9 +547,9 @@ export default function RetroExperience() {
                         background: menuOpen === item ? "#000080" : "transparent",
                         color: menuOpen === item ? "#fff" : "#000",
                         border: "none",
-                        padding: "2px 10px",
+                        padding: "3px 12px",
                         fontFamily: "inherit",
-                        fontSize: 12,
+                        fontSize: 14,
                         cursor: "pointer",
                       }}
                     >
@@ -573,10 +572,14 @@ export default function RetroExperience() {
                         {["Open", "Close", "Exit"].map((opt) => (
                           <div
                             key={opt}
-                            onClick={() => setMenuOpen(null)}
+                            onClick={() => {
+                              setMenuOpen(null);
+                              if (opt === "Exit") setShowContent(false);
+                            }}
                             style={{
-                              padding: "4px 12px",
+                              padding: "5px 14px",
                               cursor: "pointer",
+                              fontSize: 13,
                             }}
                             onMouseEnter={(e) => {
                               e.target.style.background = "#000080";
@@ -629,8 +632,8 @@ export default function RetroExperience() {
                   <div
                     style={{
                       display: "flex",
-                      gap: 28,
-                      padding: "24px 28px",
+                      gap: 32,
+                      padding: "28px 32px",
                       justifyContent: "center",
                       flexWrap: "wrap",
                     }}
@@ -641,25 +644,24 @@ export default function RetroExperience() {
                         className="folder-icon"
                         whileHover={{ scale: 1.06 }}
                         whileTap={{ scale: 0.96 }}
-                        onDoubleClick={() => openFolder(folder)}
                         onClick={() => openFolder(folder)}
                         style={{
                           display: "flex",
                           flexDirection: "column",
                           alignItems: "center",
-                          gap: 8,
-                          width: 90,
+                          gap: 10,
+                          width: 100,
                         }}
                       >
                         <FolderIcon />
                         <span
                           style={{
                             fontFamily: "'Courier New', monospace",
-                            fontSize: 10,
+                            fontSize: 12,
                             textAlign: "center",
-                            lineHeight: 1.3,
+                            lineHeight: 1.4,
                             wordBreak: "break-all",
-                            padding: "1px 3px",
+                            padding: "2px 4px",
                             background: openWindows.find((w) => w.id === folder.id)
                               ? "#000080"
                               : "transparent",
@@ -678,32 +680,32 @@ export default function RetroExperience() {
                 {/* Side panel (cream) */}
                 <div
                   style={{
-                    width: 120,
+                    width: 140,
                     background: "#f5f0d8",
                     border: "2px solid #808080",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
-                    padding: 10,
-                    gap: 10,
-                    fontSize: 10,
+                    padding: 14,
+                    gap: 12,
+                    fontSize: 12,
                     color: "#555",
                     fontFamily: "'Courier New', monospace",
                   }}
                 >
                   <DocIcon />
-                  <span style={{ textAlign: "center", lineHeight: 1.4 }}>
+                  <span style={{ textAlign: "center", lineHeight: 1.5 }}>
                     Click any folder to open
                   </span>
                   <div
                     style={{
                       borderTop: "1px solid #aaa",
                       width: "100%",
-                      paddingTop: 8,
+                      paddingTop: 10,
                       textAlign: "center",
                     }}
                   >
-                    <div>{openWindows.length} file(s) open</div>
+                    <div style={{ fontSize: 12 }}>{openWindows.length} file(s) open</div>
                   </div>
                 </div>
               </div>
@@ -713,15 +715,15 @@ export default function RetroExperience() {
                 style={{
                   background: "#c0c0c0",
                   borderTop: "1.5px solid #808080",
-                  padding: "3px 10px",
-                  fontSize: 11,
+                  padding: "4px 12px",
+                  fontSize: 13,
                   display: "flex",
                   justifyContent: "space-between",
                   color: "#333",
                   fontFamily: "'Courier New', monospace",
                 }}
               >
-                <span>3 object(s)</span>
+                <span>2 object(s)</span>
                 <span>EXPERIENCE_LOGS</span>
               </div>
             </div>
@@ -739,7 +741,7 @@ export default function RetroExperience() {
                 />
               ))}
             </AnimatePresence>
-
+ 
             {/* Click outside menus */}
             {menuOpen && (
               <div
