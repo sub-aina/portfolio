@@ -270,11 +270,66 @@ function pmVinyl() {
   };
 }
 
+function extract() {
+  const W = 240, H = 260;
+  const wavy = (x0: number, x1: number, y: number, amp: number) => {
+    let d = "M" + x0 + " " + y.toFixed(1);
+    for (let x = x0 + 4; x <= x1; x += 5) {
+      const yy = y + Math.sin((x - x0) / 6) * amp;
+      d += " L" + x + " " + yy.toFixed(1);
+    }
+    return d;
+  };
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+
+  // --- source document (unstructured text) ---
+  const dx = 14, dy = 42, dw = 82, dh = 176, fold = 22;
+  s += `<path d="M${dx} ${dy} H${dx + dw - fold} L${dx + dw} ${dy + fold} V${dy + dh} H${dx} Z" fill="var(--card-1)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<path d="M${dx + dw - fold} ${dy} V${dy + fold} H${dx + dw}" fill="var(--card-2)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<g stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" fill="none" opacity="0.6">`;
+  const ys = [dy + 30, dy + 46, dy + 62, dy + 84, dy + 100, dy + 116, dy + 138, dy + 154];
+  ys.forEach((y, i) => {
+    const x1 = dx + dw - 12 - (i % 3) * 10;
+    s += `<path d="${wavy(dx + 12, x1, y, 1.6)}"/>`;
+  });
+  s += `</g>`;
+
+  // --- extraction arrow ---
+  const ax = dx + dw + 4, ay = 130;
+  s += `<g stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s += `<line x1="${ax + 2}" y1="${ay}" x2="${ax + 28}" y2="${ay}"/>`;
+  s += `<path d="M${ax + 20} ${ay - 8} L${ax + 30} ${ay} L${ax + 20} ${ay + 8}"/>`;
+  s += `</g>`;
+  // tiny AI sparks above the arrow
+  s += `<g fill="var(--ink)" opacity="0.85">`;
+  s += `<path d="M${ax + 12} ${ay - 26} l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 Z"/>`;
+  s += `</g>`;
+
+  // --- structured profile (JSON) ---
+  const px = 140, py = 40, pw = 86, ph = 180;
+  s += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="4" fill="var(--card-1)" stroke="var(--ink)" stroke-width="3"/>`;
+  // header: avatar + name + title bars
+  s += `<circle cx="${px + 18}" cy="${py + 24}" r="12" fill="var(--card-2)" stroke="var(--ink)" stroke-width="2.4"/>`;
+  s += `<rect x="${px + 36}" y="${py + 15}" width="34" height="6" rx="3" fill="var(--ink)"/>`;
+  s += `<rect x="${px + 36}" y="${py + 27}" width="24" height="5" rx="2.5" fill="var(--ink)" opacity="0.45"/>`;
+  s += `<line x1="${px + 12}" y1="${py + 46}" x2="${px + pw - 12}" y2="${py + 46}" stroke="var(--ink)" stroke-width="1.6" opacity="0.4"/>`;
+  // structured field rows: key + value
+  const rows = 4, ry0 = py + 62, rgap = 27;
+  for (let i = 0; i < rows; i++) {
+    const ry = ry0 + i * rgap;
+    s += `<rect x="${px + 12}" y="${ry}" width="7" height="7" rx="1.5" fill="var(--card-2)" stroke="var(--ink)" stroke-width="2"/>`;
+    s += `<rect x="${px + 25}" y="${ry + 1}" width="14" height="5" rx="2.5" fill="var(--ink)" opacity="0.4"/>`;
+    s += `<rect x="${px + 43}" y="${ry}" width="${30 - (i % 2) * 8}" height="7" rx="3.5" fill="var(--ink)"/>`;
+  }
+  s += `</svg>`;
+  return s;
+}
+
 export interface Postmark {
   svg: string;
   style: Record<string, string | number>;
   over: boolean;
 }
 
-export const STAMP_MOTIFS = { neural, git, radar, terminal, sudoku, vinyl };
+export const STAMP_MOTIFS = { extract, git, radar, terminal, sudoku, vinyl };
 export const STAMP_POSTMARKS = { pmWaves, pmInspect, pmRadio, pmStream, pmTarget, pmVinyl };

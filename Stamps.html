@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stamps — Project Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --edge: oklch(0.40 0.04 250);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: oklch(0.965 0.009 235);
+    color: var(--edge);
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  body {
+    background-image:
+      linear-gradient(oklch(0.55 0.08 245 / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.55 0.08 245 / 0.12) 1px, transparent 1px);
+    background-size: 27px 27px;
+    min-height: 100vh;
+    padding: 56px 40px 90px;
+  }
+
+  .masthead {
+    max-width: 1120px;
+    margin: 0 auto 44px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 2px solid var(--edge);
+    padding-bottom: 18px;
+  }
+  .masthead h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 7vw, 86px);
+    letter-spacing: -0.03em;
+    line-height: 0.86;
+    margin: 0;
+    text-transform: uppercase;
+    color: var(--edge);
+  }
+  .masthead .meta {
+    text-align: right;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.7;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+
+  .sheet {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 46px 40px;
+    justify-items: center;
+  }
+
+  /* ---------------- stamp ---------------- */
+  .stamp {
+    --r: 6px;
+    --t: 16px;
+    width: 300px;
+    background: var(--bg);
+    transform: rotate(var(--rot, 0deg));
+    filter: drop-shadow(0 9px 18px oklch(0.30 0.03 250 / 0.28));
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.45s ease;
+    cursor: pointer;
+    -webkit-mask:
+      radial-gradient(circle var(--r) at calc(var(--t)/2) 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 0 / var(--t) 100% repeat-x,
+      radial-gradient(circle var(--r) at calc(var(--t)/2) 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 100% / var(--t) 100% repeat-x,
+      radial-gradient(circle var(--r) at 0 calc(var(--t)/2), #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 0 / 100% var(--t) repeat-y,
+      radial-gradient(circle var(--r) at 100% calc(var(--t)/2), #0000 var(--r), #000 calc(var(--r) + 0.5px)) 100% 0 / 100% var(--t) repeat-y;
+    -webkit-mask-composite: source-in, source-in, source-in;
+    mask:
+      radial-gradient(circle var(--r) at calc(var(--t)/2) 0, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 0 / var(--t) 100% repeat-x,
+      radial-gradient(circle var(--r) at calc(var(--t)/2) 100%, #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 100% / var(--t) 100% repeat-x,
+      radial-gradient(circle var(--r) at 0 calc(var(--t)/2), #0000 var(--r), #000 calc(var(--r) + 0.5px)) 0 0 / 100% var(--t) repeat-y,
+      radial-gradient(circle var(--r) at 100% calc(var(--t)/2), #0000 var(--r), #000 calc(var(--r) + 0.5px)) 100% 0 / 100% var(--t) repeat-y;
+    mask-composite: intersect;
+  }
+  .stamp:hover {
+    transform: translateY(-10px) rotate(0deg);
+    filter: drop-shadow(0 22px 36px oklch(0.30 0.03 250 / 0.34));
+    z-index: 5;
+  }
+
+  .face { padding: 14px; }
+
+  .framed {
+    border: 1.5px solid color-mix(in oklch, var(--ink) 80%, transparent);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px 0;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .head .label { opacity: 0.78; }
+  .head .denom {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+  .head .denom .u {
+    font-size: 10px;
+    font-weight: 700;
+    margin-left: 1px;
+    opacity: 0.85;
+  }
+
+  .ticks {
+    color: var(--ink);
+    opacity: 0.6;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px 8px 9px;
+    margin: 8px 9px 0;
+    border-top: 1px dashed color-mix(in oklch, var(--ink) 50%, transparent);
+  }
+
+  .art {
+    position: relative;
+    height: 198px;
+    margin: 6px 8px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+  .art .motif {
+    width: 86%;
+    height: 94%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .art .motif svg { width: 100%; height: 100%; display: block; }
+  .postmark {
+    position: absolute;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  .postmark svg { width: 100%; height: 100%; display: block; }
+  .postmark.over { z-index: 3; }
+  .postmark.under { z-index: 0; }
+
+  .banner {
+    background: var(--ink);
+    color: var(--bg);
+    margin-top: 8px;
+    padding: 11px 14px 13px;
+    text-align: center;
+  }
+  .banner .name {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--bg);
+    white-space: nowrap;
+  }
+  .banner .sub {
+    margin-top: 5px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bg);
+    opacity: 0.66;
+  }
+
+  /* ---------------- modal ---------------- */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: oklch(0.08 0.02 250 / 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--m-bg, #1a1f2e);
+    color: var(--m-ink, #e8e4d6);
+    font-family: "JetBrains Mono", monospace;
+    max-width: 560px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    border: 1.5px solid color-mix(in srgb, var(--m-ink) 20%, transparent);
+    position: relative;
+    animation: modalIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes modalIn {
+    from { transform: translateY(18px) scale(0.97); opacity: 0; }
+    to   { transform: translateY(0) scale(1);       opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: none;
+    border: 1px solid color-mix(in srgb, var(--m-ink) 30%, transparent);
+    color: var(--m-ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 5px 10px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .modal-close:hover { opacity: 1; }
+
+  .modal-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid color-mix(in srgb, var(--m-ink) 15%, transparent);
+  }
+  .modal-hex {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    opacity: 0.45;
+    margin-bottom: 6px;
+  }
+  .modal-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: var(--m-ink);
+    margin: 0 0 8px;
+  }
+  .modal-tagline {
+    font-size: 11px;
+    line-height: 1.7;
+    opacity: 0.65;
+  }
+
+  .modal-section {
+    padding: 20px 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--m-ink) 10%, transparent);
+  }
+  .modal-section:last-child { border-bottom: none; }
+
+  .modal-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.42;
+    margin-bottom: 12px;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border: 1px solid color-mix(in srgb, var(--m-ink) 28%, transparent);
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .features-list li {
+    font-size: 11px;
+    line-height: 1.65;
+    opacity: 0.78;
+    padding-left: 16px;
+    position: relative;
+  }
+  .features-list li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    opacity: 0.5;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .features-list li strong {
+    font-weight: 700;
+    opacity: 1;
+    color: var(--m-ink);
+  }
+
+  .modal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--m-ink);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--m-ink) 35%, transparent);
+    padding: 8px 14px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .modal-link:hover {
+    background: var(--m-ink);
+    color: var(--m-bg);
+  }
+
+  .footnote {
+    max-width: 1120px;
+    margin: 52px auto 0;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    opacity: 0.55;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1000px) { .sheet { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px)  { .sheet { grid-template-columns: 1fr; } body { padding: 36px 20px 60px; } }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <h1>Stamps</h1>
+    <div class="meta">
+      Project Collection<br />
+      Six Issues · 2026<br />
+      Studio Poste
+    </div>
+  </header>
+
+  <main class="sheet" id="sheet"></main>
+
+  <p class="footnote">Nº 01 RESUFLOW carries the AI-extraction motif — unstructured document parsed into a structured profile. Click any stamp to view the full dossier.</p>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕ CLOSE</button>
+      <div class="modal-header">
+        <div class="modal-hex" id="mHex"></div>
+        <h2 class="modal-title" id="mTitle"></h2>
+        <p class="modal-tagline" id="mTagline"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Stack</div>
+        <div class="stack-pills" id="mStack"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Features</div>
+        <ul class="features-list" id="mFeatures"></ul>
+      </div>
+      <div class="modal-section">
+        <a class="modal-link" id="mLink" href="#" target="_blank" rel="noopener">
+          ↗ VIEW PROJECT
+        </a>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function wavePath(yBase, amp, len, phase, cycles) {
+  const pts = [];
+  for (let x = 0; x <= len; x += 8) {
+    const y = yBase + Math.sin((x / len) * Math.PI * cycles + phase) * amp;
+    pts.push((x === 0 ? "M" : "L") + x.toFixed(1) + " " + y.toFixed(1));
+  }
+  return pts.join(" ");
+}
+
+/* ============================================================
+   MOTIFS
+   ============================================================ */
+function extract() {
+  const W = 240, H = 260;
+  const wavy = (x0, x1, y, amp) => {
+    let d = "M" + x0 + " " + y.toFixed(1);
+    for (let x = x0 + 4; x <= x1; x += 5) {
+      const yy = y + Math.sin((x - x0) / 6) * amp;
+      d += " L" + x + " " + yy.toFixed(1);
+    }
+    return d;
+  };
+  let s = `<svg viewBox="0 0 ${W} ${H}">`;
+  const dx = 14, dy = 42, dw = 82, dh = 176, fold = 22;
+  s += `<path d="M${dx} ${dy} H${dx+dw-fold} L${dx+dw} ${dy+fold} V${dy+dh} H${dx} Z" fill="var(--card-1)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<path d="M${dx+dw-fold} ${dy} V${dy+fold} H${dx+dw}" fill="var(--card-2)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<g stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" fill="none" opacity="0.6">`;
+  [dy+30,dy+46,dy+62,dy+84,dy+100,dy+116,dy+138,dy+154].forEach((y,i)=>{
+    s += `<path d="${wavy(dx+12, dx+dw-12-(i%3)*10, y, 1.6)}"/>`;
+  });
+  s += `</g>`;
+  const ax = dx+dw+4, ay = 130;
+  s += `<g stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s += `<line x1="${ax+2}" y1="${ay}" x2="${ax+28}" y2="${ay}"/>`;
+  s += `<path d="M${ax+20} ${ay-8} L${ax+30} ${ay} L${ax+20} ${ay+8}"/>`;
+  s += `</g>`;
+  s += `<g fill="var(--ink)" opacity="0.85"><path d="M${ax+12} ${ay-26} l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3 Z"/></g>`;
+  const px=140,py=40,pw=86,ph=180;
+  s += `<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="4" fill="var(--card-1)" stroke="var(--ink)" stroke-width="3"/>`;
+  s += `<circle cx="${px+18}" cy="${py+24}" r="12" fill="var(--card-2)" stroke="var(--ink)" stroke-width="2.4"/>`;
+  s += `<rect x="${px+36}" y="${py+15}" width="34" height="6" rx="3" fill="var(--ink)"/>`;
+  s += `<rect x="${px+36}" y="${py+27}" width="24" height="5" rx="2.5" fill="var(--ink)" opacity="0.45"/>`;
+  s += `<line x1="${px+12}" y1="${py+46}" x2="${px+pw-12}" y2="${py+46}" stroke="var(--ink)" stroke-width="1.6" opacity="0.4"/>`;
+  for(let i=0;i<4;i++){const ry=py+62+i*27;s+=`<rect x="${px+12}" y="${ry}" width="7" height="7" rx="1.5" fill="var(--card-2)" stroke="var(--ink)" stroke-width="2"/><rect x="${px+25}" y="${ry+1}" width="14" height="5" rx="2.5" fill="var(--ink)" opacity="0.4"/><rect x="${px+43}" y="${ry}" width="${30-(i%2)*8}" height="7" rx="3.5" fill="var(--ink)"/>`;}
+  s += `</svg>`;
+  return s;
+}
+
+function git() {
+  return `<svg viewBox="0 0 240 260">
+    <g fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="92" y1="44" x2="92" y2="176"/>
+      <path d="M92 84 C 150 92, 152 150, 110 168"/>
+      <circle cx="92" cy="44" r="13" fill="var(--card-1)"/>
+      <circle cx="158" cy="120" r="13" fill="var(--card-1)"/>
+    </g>
+    <g fill="none" stroke="var(--ink)" stroke-linecap="round">
+      <circle cx="92" cy="184" r="40" fill="var(--card-2)"/>
+      <circle cx="92" cy="184" r="40" stroke-width="7"/>
+      <line x1="121" y1="213" x2="156" y2="248" stroke-width="9"/>
+      <circle cx="92" cy="184" r="13" stroke-width="2.5" opacity="0.8"/>
+      <line x1="92" y1="158" x2="92" y2="168" stroke-width="2.5" opacity="0.8"/>
+      <line x1="92" y1="200" x2="92" y2="210" stroke-width="2.5" opacity="0.8"/>
+      <line x1="66" y1="184" x2="76" y2="184" stroke-width="2.5" opacity="0.8"/>
+      <line x1="108" y1="184" x2="118" y2="184" stroke-width="2.5" opacity="0.8"/>
+    </g>
+  </svg>`;
+}
+
+function radar() {
+  const cx=120,cy=120;
+  const rings=[{r:112,w:2,o:0.26},{r:88,w:2.4,o:0.4},{r:62,w:2.4,o:0.55},{r:36,w:2.6,o:0.7}];
+  let s=`<svg viewBox="0 0 240 240">`;
+  s+=`<g fill="none" stroke="var(--ink)">`;
+  rings.forEach(g=>s+=`<circle cx="${cx}" cy="${cy}" r="${g.r}" stroke-width="${g.w}" opacity="${g.o}"/>`);
+  s+=`</g><g>`;
+  [[58,88],[150,62],[225,88],[312,36]].forEach(([deg,r])=>{
+    const a=(deg*Math.PI)/180,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink)" stroke-width="1.4" opacity="0.45"/>`;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="var(--card-1)" stroke="var(--ink)" stroke-width="3"/>`;
+  });
+  s+=`</g>`;
+  s+=`<path d="M14 120 H78 l9 -30 l11 60 l10 -78 l9 48 l8 -16 H226" fill="none" stroke="var(--card-2)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=`<path d="M14 120 H78 l9 -30 l11 60 l10 -78 l9 48 l8 -16 H226" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=`</svg>`;
+  return s;
+}
+
+function terminal() {
+  let s=`<svg viewBox="0 0 260 180">`;
+  s+=`<defs><filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  s+=`<g filter="url(#gl)">`;
+  s+=`<path d="M44 56 L96 100 L44 144" fill="none" stroke="var(--ink)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  s+=`<rect x="116" y="132" width="52" height="13" rx="1.5" fill="var(--ink)"/>`;
+  const cx=150,cy=92;
+  const arms=[[196,62],[214,98],[188,128],[150,52]];
+  s+=`<g stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round">`;
+  arms.forEach(([x,y])=>s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`);
+  s+=`</g><circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/>`;
+  arms.forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="${i===3?4:5}" fill="${i%2?"var(--card-1)":"var(--ink)"}" stroke="var(--ink)" stroke-width="2.5"/>`);
+  s+=`</g></svg>`;
+  return s;
+}
+
+function sudoku() {
+  const m=12,n=9,cell=24,W=m*2+n*cell;
+  let s=`<svg viewBox="0 0 ${W} ${W}">`;
+  s+=`<defs><filter id="gl2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  s+=`<g stroke="var(--ink)" fill="none">`;
+  for(let i=0;i<=n;i++){const p=m+i*cell,bold=i%3===0,w=bold?2.6:0.9,o=bold?0.85:0.4;s+=`<line x1="${m}" y1="${p}" x2="${m+n*cell}" y2="${p}" stroke-width="${w}" opacity="${o}"/><line x1="${p}" y1="${m}" x2="${p}" y2="${m+n*cell}" stroke-width="${w}" opacity="${o}"/>`;}
+  s+=`</g>`;
+  const clues=[[0,1,"one"],[0,4,"zero"],[1,2,"ring"],[1,7,"one"],[2,5,"cross"],[3,0,"zero"],[3,6,"one"],[4,4,"ring"],[4,8,"cross"],[5,2,"one"],[6,5,"zero"],[6,1,"cross"],[7,3,"one"],[7,8,"ring"],[8,6,"zero"],[2,3,"one"]];
+  const cc=i=>m+i*cell+cell/2;
+  s+=`<g filter="url(#gl2)">`;
+  clues.forEach(([r,c,t])=>{
+    const x=cc(c),y=cc(r);
+    if(t==="one") s+=`<rect x="${x-2}" y="${y-8}" width="4" height="16" rx="1" fill="var(--ink)"/>`;
+    else if(t==="zero") s+=`<circle cx="${x}" cy="${y}" r="6.5" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    else if(t==="ring") s+=`<circle cx="${x}" cy="${y}" r="6" fill="var(--ink)"/>`;
+    else if(t==="cross") s+=`<g stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"><line x1="${x-6}" y1="${y-6}" x2="${x+6}" y2="${y+6}"/><line x1="${x+6}" y1="${y-6}" x2="${x-6}" y2="${y+6}"/></g>`;
+  });
+  s+=`</g></svg>`;
+  return s;
+}
+
+function vinyl() {
+  const cx=100,cy=110;
+  let s=`<svg viewBox="0 0 256 220">`;
+  s+=`<g fill="none" stroke="var(--ink)"><circle cx="${cx}" cy="${cy}" r="94" stroke-width="3"/>`;
+  for(let r=36;r<=88;r+=5) s+=`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-width="0.9" opacity="0.32"/>`;
+  s+=`</g>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="var(--card-2)" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="19" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 4" opacity="0.6"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--canvas)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const dx=190,rx=36,ry=11,top=58,seg=34,left=dx-rx,right=dx+rx,bottom=top+seg*3;
+  s+=`<g fill="var(--card-1)" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round">`;
+  s+=`<path d="M${left} ${top} V${bottom} A ${rx} ${ry} 0 0 0 ${right} ${bottom} V${top} Z" fill="var(--card-2)" stroke="none"/>`;
+  s+=`<line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}"/>`;
+  s+=`<line x1="${right}" y1="${top}" x2="${right}" y2="${bottom}"/>`;
+  s+=`<path d="M${left} ${bottom} A ${rx} ${ry} 0 0 0 ${right} ${bottom}" fill="none"/>`;
+  s+=`<path d="M${left} ${top+seg} A ${rx} ${ry} 0 0 0 ${right} ${top+seg}" fill="none"/>`;
+  s+=`<path d="M${left} ${top+seg*2} A ${rx} ${ry} 0 0 0 ${right} ${top+seg*2}" fill="none"/>`;
+  s+=`<ellipse cx="${dx}" cy="${top}" rx="${rx}" ry="${ry}" fill="var(--card-1)"/>`;
+  s+=`</g></svg>`;
+  return s;
+}
+
+/* ============================================================
+   POSTMARKS
+   ============================================================ */
+function pmWaves() {
+  const d1=wavePath(40,9,458,0,5),d2=wavePath(74,9,458,0.6,5);
+  return {
+    svg:`<svg viewBox="0 0 458 120" preserveAspectRatio="none"><path d="${d1}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="${d2}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`,
+    style:{top:"74px",left:"24px",right:"24px",height:"120px",opacity:0.2}, over:false
+  };
+}
+function pmInspect() {
+  return {
+    svg:`<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="118" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="150" cy="150" r="96" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="150" cy="150" r="30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="150" y1="20" x2="150" y2="60" stroke="currentColor" stroke-width="2"/><line x1="150" y1="240" x2="150" y2="280" stroke="currentColor" stroke-width="2"/><line x1="20" y1="150" x2="60" y2="150" stroke="currentColor" stroke-width="2"/><line x1="240" y1="150" x2="280" y2="150" stroke="currentColor" stroke-width="2"/><path id="pmArc" d="M150 150 m -75 0 a 75 75 0 1 1 150 0" fill="none"/><text font-family="'JetBrains Mono',monospace" font-size="19" font-weight="700" letter-spacing="5" fill="currentColor"><textPath href="#pmArc" startOffset="4%">· INSPECTED · APPROVED</textPath></text></svg>`,
+    style:{top:"50%",left:"50%",width:"300px",height:"300px",transform:"translate(-50%,-46%) rotate(-13deg)",opacity:0.22}, over:true
+  };
+}
+function pmRadio() {
+  let paths="";
+  [[96,0],[200,0.7],[300,1.4],[404,2.1],[508,2.8]].forEach(([y,ph])=>paths+=`<path d="${wavePath(y,15,458,ph,6)}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>`);
+  return {
+    svg:`<svg viewBox="0 0 458 600" preserveAspectRatio="none">${paths}</svg>`,
+    style:{inset:"0",transform:"rotate(-9deg) scale(1.18)",opacity:0.16}, over:false
+  };
+}
+function pmStream() {
+  let s="";
+  for(let i=0;i<10;i++){
+    const y=40+i*26;let x=10+((i*37)%60);
+    while(x<448){const w=14+((i*53+x)%5)*16;s+=`<rect x="${x}" y="${y}" width="${Math.min(w,448-x)}" height="7" fill="currentColor"/>`;x+=w+10+((i*29+x)%4)*10;}
+  }
+  return {
+    svg:`<svg viewBox="0 0 458 600" preserveAspectRatio="none">${s}</svg>`,
+    style:{inset:"0",opacity:0.18}, over:false
+  };
+}
+function pmTarget() {
+  return {
+    svg:`<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="100" cy="100" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="100" y1="8" x2="100" y2="40" stroke="currentColor" stroke-width="2.5"/><line x1="100" y1="160" x2="100" y2="192" stroke="currentColor" stroke-width="2.5"/><line x1="8" y1="100" x2="40" y2="100" stroke="currentColor" stroke-width="2.5"/><line x1="160" y1="100" x2="192" y2="100" stroke="currentColor" stroke-width="2.5"/><path id="pmArcT" d="M100 100 m -52 0 a 52 52 0 1 1 104 0" fill="none"/><text font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#pmArcT" startOffset="3%">· VERIFIED · SOLVED ·</textPath></text></svg>`,
+    style:{top:"38px",right:"24px",width:"170px",height:"170px",transform:"rotate(-16deg)",opacity:0.2}, over:true
+  };
+}
+function pmVinyl() {
+  return {
+    svg:`<svg viewBox="0 0 340 340"><circle cx="170" cy="170" r="150" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="170" cy="170" r="132" fill="none" stroke="currentColor" stroke-width="1.4"/><path id="pmArcTop" d="M170 170 m -118 0 a 118 118 0 0 1 236 0" fill="none"/><path id="pmArcBot" d="M170 170 m 118 0 a 118 118 0 0 1 -236 0" fill="none"/><text font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" letter-spacing="6" fill="currentColor"><textPath href="#pmArcTop" startOffset="6%">· SIDE A · 33⅓ · STEREO ·</textPath></text><text font-family="'JetBrains Mono',monospace" font-size="16" font-weight="700" letter-spacing="6" fill="currentColor"><textPath href="#pmArcBot" startOffset="6%">· LONG PLAY · HI-FI ·</textPath></text></svg>`,
+    style:{top:"50%",left:"50%",width:"340px",height:"340px",transform:"translate(-50%,-48%) rotate(-11deg)",opacity:0.2}, over:true
+  };
+}
+
+/* ============================================================
+   REGISTRY  — ported from stamp-registry.ts
+   ============================================================ */
+const REGISTRY = [
+  {
+    id: "resuflow", hex: "0x01",
+    bg: "#565a31", card2: "#4a4e29", ink: "#ece3cd",
+    face: { postage:"POSTAGE", den:{num:"2.5",unit:"F"}, index:"PARSE · EXTRACT · DEPLOY · 0x01", brand:"RESUFLOW", parser:"SEMANTIC_PARSER" },
+    motif: extract, pm: pmWaves,
+    dossier: {
+      title:"ResuFlow",
+      tagline:"Automated CV-to-deployed-portfolio pipeline parsing PDF/DOCX resumes into validated JSON.",
+      stack:["React","Next.js","Node.js","MongoDB","Gemini API","Zod","Vercel"],
+      features:[
+        "<strong>AI Extraction Engine:</strong> Automatically parses PDF/Docx files using Gemini 2.5 Flash to map unstructured text into structured JSON profiles.",
+        "<strong>Zero-Code Personalization:</strong> Enables users to select 'Vibes', color palettes, and layout archetypes without technical skills.",
+        "<strong>Automated Cloud Hosting:</strong> Handles programmatic deployment to secure URLs via Vercel or Netlify APIs.",
+        "<strong>Schema Validation:</strong> Implements robust Zod validation with custom retry logic to ensure all data conforms to system standards.",
+      ],
+      github:"https://resuflow-three.vercel.app/",
+    },
+  },
+  {
+    id: "prreviewer", hex: "0x02",
+    bg: "#1f2b46", card2: "#172036", ink: "#e8e4d6",
+    face: { postage:"AUTOMATED", den:{num:"0.00",unit:"$"}, index:"DIFF SCAN · MERGE ✓ · 0x02", brand:"PR_REVIEWER", parser:"RAG_ENGINE" },
+    motif: git, pm: pmInspect,
+    dossier: {
+      title:"PRReviewer",
+      tagline:"AI-driven code review bot that automates context-aware pull request analysis upon creation.",
+      stack:["FastAPI","LangChain","ChromaDB","Gemini 1.5 Flash","PyGithub","Docker","GitHub Actions"],
+      features:[
+        "<strong>Automated Webhook Pipeline:</strong> Utilizes GitHub Webhooks to trigger a POST request immediately upon PR creation without system polling.",
+        "<strong>Codebase RAG Indexer:</strong> Pre-reads repo history, embedding files into ChromaDB to find related files via vector search.",
+        "<strong>Contextual AI Reviewer:</strong> Couples the PR diff with surrounding codebase context, allowing Gemini to flag bugs, CVEs, and stylistic mismatches.",
+        "<strong>PyGithub Line Commenting:</strong> Programmatically posts targeted comments directly onto specific diff lines, simulating a human engineering review.",
+      ],
+      github:"https://github.com/sub-aina/PRReview.git",
+    },
+  },
+  {
+    id: "syncro", hex: "0x03",
+    bg: "#9a4630", card2: "#7e3624", ink: "#f0e4d2",
+    face: { postage:"REAL_TIME", den:{num:"60",unit:"Hz"}, index:"SOCKET LAYER · LIVE · 0x03", brand:"SYNCRO", parser:"SOCKET_ROOMS" },
+    motif: radar, pm: pmRadio,
+    dossier: {
+      title:"Syncro",
+      tagline:"Full-stack real-time collaboration platform designed for university teams and distributed small groups.",
+      stack:["React.js","Tailwind CSS","Node.js","Express","MongoDB","Socket.io","JWT","Recharts"],
+      features:[
+        "<strong>Real-Time State Sockets:</strong> Features instant feedback via Socket.io to manage taskboards, live notifications, and socket rooms without conflict.",
+        "<strong>Team Engagement Analytics:</strong> Visualizes collaboration patterns, blocker statistics, and team engagement using a custom Recharts pipeline.",
+        "<strong>Secure Asset Hub:</strong> Streamlines multi-user resource handling and folder organization using multer file uploads structured by timestamp.",
+        "<strong>Production Optimization:</strong> Solved complex distributed deployment issues including MongoDB IP whitelisting and cross-origin CORS configurations.",
+      ],
+      github:"https://syncro-delta.vercel.app/",
+    },
+  },
+  {
+    id: "dropthedb", hex: "0x04",
+    bg: "#3a2470", card2: "#2a1a52", ink: "#ecdcff",
+    face: { postage:"STREAMING", den:{num:"45",unit:"RPM"}, index:"GROOVE · STREAM · SQL · 0x04", brand:"DROPTHE_DB", parser:"SPOTIFY_AI" },
+    motif: vinyl, pm: pmVinyl,
+    dossier: {
+      title:"DroptheDB",
+      tagline:"Full-stack AI-powered music streaming platform featuring custom mood-based song recommendations.",
+      stack:["React.js","Express.js","SQL Server","Spotify API","styled-components"],
+      features:[
+        "<strong>Real-Time Audio Pipelines:</strong> Integrates directly with the Spotify API to enable secure, real-time audio playback and library streaming.",
+        "<strong>Mood Recommendation Engine:</strong> Utilizes an AI intelligence layer to recommend track vectors tailored to specific user emotional moods.",
+        "<strong>Data Persistence Infrastructure:</strong> Implements a structured SQL Server database cluster to manage custom playlists, ratings, and social discovery relationships.",
+        "<strong>Retro UI Aesthetic:</strong> Wrapped in a highly stylistic, responsive retro terminal interface built with custom styled-components.",
+      ],
+      github:"https://github.com/sub-aina/DroptheDB",
+    },
+  },
+  {
+    id: "sudoku", hex: "0x05",
+    bg: "#1c3c5e", card2: "#142d49", ink: "#dce8f2",
+    face: { postage:"BACKTRACK", den:{num:"0x05",unit:""}, index:"9×9 · CONSTRAINT · 0x05", brand:"SUDOKU_ASM", parser:"LOW_LEVEL" },
+    motif: sudoku, pm: pmTarget,
+    dossier: {
+      title:"Assembly x86 Sudoku Game",
+      tagline:"Interactive, low-level Assembly matrix game utilizing programmatic solvers and computer vision board generation.",
+      stack:["Assembly","Image Processing","Low-level Optimization"],
+      features:[
+        "<strong>Low-Level Assembly Solver:</strong> Programmed entirely in low-level Assembly code using register-level bitwise optimization techniques.",
+        "<strong>Constraint Propagation:</strong> Built an analytical constraint propagation matrix to prune invalid grid positions dynamically.",
+        "<strong>Backtracking Solver:</strong> Implements a raw recursive backtracking search algorithm to efficiently solve complex puzzles.",
+        "<strong>Computer Vision Ingestion:</strong> Features basic image processing logic to convert physical sudoku board images into readable data arrays.",
+      ],
+      github:"https://github.com/sub-aina/sudoku",
+    },
+  },
+  {
+    id: "terminal-assistant", hex: "0x06",
+    bg: "#3d2b1f", card2: "#2e1f16", ink: "#f0e2cc",
+    face: { postage:"AI", den:{num:"0.1",unit:"s"}, index:"COMPLETE · EXPLAIN · AUTOMATE · 0x06", brand:"TERM_ASST", parser:"LOCAL_LLM" },
+    motif: terminal, pm: pmStream,
+    dossier: {
+      title:"AI Terminal Assistant",
+      tagline:"AI-powered terminal assistant for enhanced command-line productivity and automation.",
+      stack:["Python","FastAPI","Ollama","Mistral","Bash","TypeScript"],
+      features:[
+        "<strong>AI Command Suggestions:</strong> Smart terminal completions that predict arguments and flags as you type, powered by local Mistral via Ollama.",
+        "<strong>Command Explanation API:</strong> Explain any shell command instantly via a /explain endpoint — works with curl, no GUI needed.",
+        "<strong>Bash Completion Integration:</strong> Functional bash completion script that hooks directly into your shell for inline AI completions.",
+        "<strong>Local-First Architecture:</strong> Everything runs locally through Ollama — no data leaves your machine, no API keys required.",
+      ],
+      github:"https://github.com/sub-aina/terminal-assistant.git",
+    },
+  },
+];
+
+/* ============================================================
+   RENDER STAMPS
+   ============================================================ */
+const sheet = document.getElementById("sheet");
+const ROTS = [-3, 2.5, -2, 3, -2.5, 2];
+
+REGISTRY.forEach((d, idx) => {
+  const stamp = document.createElement("article");
+  stamp.className = "stamp";
+  stamp.style.setProperty("--bg", d.bg);
+  stamp.style.setProperty("--ink", d.ink);
+  stamp.style.setProperty("--card-1", d.bg);
+  stamp.style.setProperty("--card-2", d.card2);
+  stamp.style.setProperty("--canvas", d.bg);
+  stamp.style.setProperty("--rot", ROTS[idx % ROTS.length] + "deg");
+
+  const pm = d.pm();
+  const pmStyle = Object.entries(pm.style).map(([k,v]) => `${k}:${v}`).join(";");
+  const nameLen = d.face.brand.length;
+  const nameSize = nameLen <= 8 ? 31 : nameLen <= 10 ? 25 : 21;
+  const denomUnit = d.face.den.unit ? `<span class="u">${d.face.den.unit}</span>` : "";
+
+  stamp.innerHTML = `
+    <div class="face">
+      <div class="framed">
+        <div class="head">
+          <span class="label">${d.face.postage}</span>
+          <span class="denom">${d.face.den.num}${denomUnit}</span>
+        </div>
+        <div class="art">
+          <div class="postmark ${pm.over ? "over" : "under"}" style="${pmStyle}">${pm.svg}</div>
+          <div class="motif">${d.motif()}</div>
+        </div>
+        <div class="ticks">${d.face.index}</div>
+        <div class="banner">
+          <div class="name" style="font-size:${nameSize}px">${d.face.brand}</div>
+          <div class="sub">// ${d.face.parser}</div>
+        </div>
+      </div>
+    </div>`;
+
+  stamp.addEventListener("click", () => openModal(d));
+  sheet.appendChild(stamp);
+});
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+const backdrop = document.getElementById("modalBackdrop");
+const modal    = document.getElementById("modal");
+const btnClose = document.getElementById("modalClose");
+
+function openModal(d) {
+  modal.style.setProperty("--m-bg", d.bg);
+  modal.style.setProperty("--m-ink", d.ink);
+
+  document.getElementById("mHex").textContent = d.hex + " // " + d.face.index;
+  document.getElementById("mTitle").textContent = d.dossier.title;
+  document.getElementById("mTagline").textContent = d.dossier.tagline;
+
+  const stackEl = document.getElementById("mStack");
+  stackEl.innerHTML = "";
+  d.dossier.stack.forEach(tech => {
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = tech;
+    stackEl.appendChild(pill);
+  });
+
+  const featEl = document.getElementById("mFeatures");
+  featEl.innerHTML = "";
+  d.dossier.features.forEach(f => {
+    const li = document.createElement("li");
+    li.innerHTML = f;
+    featEl.appendChild(li);
+  });
+
+  const link = document.getElementById("mLink");
+  link.href = d.dossier.github;
+
+  backdrop.classList.add("open");
+}
+
+btnClose.addEventListener("click", () => backdrop.classList.remove("open"));
+backdrop.addEventListener("click", e => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") backdrop.classList.remove("open"); });
+</script>
+</body>
+</html>

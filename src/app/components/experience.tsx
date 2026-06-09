@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router";
 import { motion, AnimatePresence, useDragControls } from "motion/react";
+import Cursor from "./Cursor";
 
 // ─── DATA ───────────────────────────────────────────────────────────────────
 const FOLDERS = [
@@ -348,6 +350,7 @@ function DarkGrid({ onClick }) {
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 export default function RetroExperience() {
+  const navigate = useNavigate();
   const [showContent, setShowContent] = useState(false);
   const [openWindows, setOpenWindows] = useState([]);
   const [zCounters, setZCounters] = useState({});
@@ -411,6 +414,7 @@ export default function RetroExperience() {
   return (
     <>
       <style>{`
+        *, *::before, *::after { cursor:none !important; }
 .exp-ink {
   position: fixed;
   inset: 0;
@@ -449,6 +453,14 @@ export default function RetroExperience() {
 }
 `}</style>
 
+      <Cursor color="#a8e6cf" />
+      <div onClick={() => navigate('/home')} style={{
+        position:"fixed", top:16, left:16, zIndex:99999,
+        fontFamily:"'Courier New',monospace", fontSize:11,
+        background:"#000080", color:"#fff", border:"2px solid #000",
+        padding:"6px 14px", letterSpacing:"0.1em", cursor:"pointer",
+        boxShadow:"3px 3px 0 #000",
+      }}>← BACK</div>
       {/* Gooey ink transition */}
       <div className="exp-ink" ref={inkRef}>
         <div className="wrap">

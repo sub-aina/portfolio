@@ -1,5 +1,6 @@
 import React from "react"
 import { REGISTRY, StampEntry } from "./workbench-data"
+import "@/styles/stamps_face.css"
 
 const SCATTER = [
   { fx: 0.255, fy: 0.30, rot: -7 },
@@ -13,44 +14,82 @@ const SCATTER = [
 function clamp(v: number, a: number, b: number) { return Math.max(a, Math.min(b, v)); }
 function lerp(a: number, b: number, k: number) { return a + (b - a) * k; }
 
-function StampFace({ data }: { data: StampEntry }) {
+
+export function StampFace({ data }: { data: StampEntry }) {
   const { palette, face, glow } = data;
-  const wrapStyle: Record<string, string> = {
+
+  const nameLen = face.brand.length;
+  const nameFontSize = nameLen <= 8 ? 46 : nameLen <= 10 ? 38 : 30;
+
+  const wrapStyle = {
     "--card-1": palette.c1,
     "--card-2": palette.c2,
-    "--ink": palette.ink,
+    "--ink":    palette.ink,
     "--canvas": palette.canvas,
-    "--paper": palette.paper,
-  };
-  const cls = "pw-stamp" + (glow ? " glow" : "");
+    "--paper":  palette.paper,
+  } as React.CSSProperties;
+
+  const pmStyle = {
+    ...face.postmark.style,
+    position:      "absolute",
+    color:         "var(--ink)",
+    pointerEvents: "none",
+    zIndex:        face.postmark.over ? 7 : 1,
+  } as React.CSSProperties;
+
+  const denomUnit = face.den.unit
+    ? <span className="sf-unit">{face.den.unit}</span>
+    : null;
+
   return (
-    <div className={cls} style={wrapStyle as React.CSSProperties}>
-      <div className="pw-card">
-        <div className="pw-grain"></div>
-      </div>
-      <div className="pw-frame"></div>
-      <div className="pw-perf"></div>
-      <div className="pw-content">
-        <div className="pw-top">
-          <div className="pw-postage">{face.postage}</div>
-          <div className="pw-den">
-            <span className="pw-num">{face.den.num}</span>
-            {face.den.unit && <span className="pw-unit">{face.den.unit}</span>}
+    <div className={"pw-stamp" + (glow ? " glow" : "")} style={wrapStyle}>
+
+      {/* existing bg layers — keep grain/card/frame */}
+      <div className="pw-card"><div className="pw-grain" /></div>
+      <div className="pw-frame" />
+      <div className="pw-perf" />
+
+      {/* postmark sits behind content */}
+      <div
+        className="pw-pm"
+        style={pmStyle}
+        dangerouslySetInnerHTML={{ __html: face.postmark.svg }}
+      />
+
+      {/* new content layout */}
+      <div className="sf-content">
+
+        {/* top: postage + denom */}
+        <div className="sf-head">
+          <span className="sf-postage">{face.postage}</span>
+          <span className="sf-denom">
+            {face.den.num}{denomUnit}
+          </span>
+        </div>
+
+        {/* art */}
+        <div className="sf-art">
+          <div
+            className="sf-motif"
+            dangerouslySetInnerHTML={{ __html: face.motif }}
+          />
+        </div>
+
+        {/* ticks */}
+        <div className="sf-ticks">{face.index}</div>
+
+        {/* banner */}
+        <div className="sf-banner">
+          <div className="sf-name" style={{ fontSize: nameFontSize }}>
+            {face.brand}
           </div>
+          <div className="sf-sub">// {face.parser}</div>
         </div>
-        <div className="pw-art" dangerouslySetInnerHTML={{ __html: face.motif }} />
-        <div className="pw-index">{face.index}</div>
-        <div className="pw-label">
-          <span>{face.brand}</span>
-          <span className="pw-sep">//</span>
-          <span>{face.parser}</span>
-        </div>
+
       </div>
-      <div className="pw-pm" style={face.postmark.style as React.CSSProperties} dangerouslySetInnerHTML={{ __html: face.postmark.svg }} />
     </div>
   );
 }
-
 function Registry() {
   return (
     <div className="pw-swap-in" key="registry">

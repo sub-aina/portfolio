@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
+import Cursor from "./Cursor";
 
 /* ── clock ── */
 function Clock() {
@@ -7,41 +8,6 @@ function Clock() {
   useEffect(() => { const id = setInterval(() => setT(new Date()), 1000); return () => clearInterval(id); }, []);
   const p = (n: number) => String(n).padStart(2,"0");
   return <>{p(t.getHours())}:{p(t.getMinutes())}:{p(t.getSeconds())}</>;
-}
-
-/* ── cursor + trail ── */
-function Cursor() {
-  const [pos, setPos] = useState({ x:-100, y:-100 });
-  const [trail, setTrail] = useState<{x:number;y:number;id:number}[]>([]);
-  const id = useRef(0);
-  useEffect(() => {
-    const m = (e: MouseEvent) => {
-      setPos({ x:e.clientX, y:e.clientY });
-      id.current++;
-      const cur = id.current;
-      setTrail(t => [...t.slice(-10), { x:e.clientX, y:e.clientY, id:cur }]);
-    };
-    window.addEventListener("mousemove", m);
-    return () => window.removeEventListener("mousemove", m);
-  }, []);
-  return (
-    <>
-      {trail.map((p, i) => (
-        <div key={p.id} style={{
-          position:"fixed", left:p.x-3, top:p.y-3,
-          width:6, height:6, borderRadius:"50%",
-          background:"#f5c518", opacity:(i+1)/trail.length * 0.3,
-          pointerEvents:"none", zIndex:9997,
-        }}/>
-      ))}
-      <div style={{
-        position:"fixed", left:pos.x-6, top:pos.y-6,
-        width:12, height:12, borderRadius:"50%",
-        border:"2px solid #1a1a1a", background:"transparent",
-        pointerEvents:"none", zIndex:9999, mixBlendMode:"multiply",
-      }}/>
-    </>
-  );
 }
 
 /* ── vinyl music player ── */
@@ -276,7 +242,7 @@ function EasterEgg({ onClose }: { onClose: ()=>void }) {
                 flex:1, background:"transparent", border:"none", outline:"none",
                 ...mono, color:"#39ff14", fontSize:12, cursor:"none",
               }}
-              placeholder="type a command..."
+              placeholder="type 'help' for commands"
             />
           </div>
         )}
@@ -398,7 +364,7 @@ export default function SubainaHome() {
         .ph-ink .b { position:absolute; left:-300px; top:-300px; width:600px; height:600px; border-radius:50%; filter:url(#goo); animation:blobmorph 7s ease-in-out infinite, blobspin 24s linear infinite; }
 
       `}</style>
-      <Cursor/>
+      <Cursor color="#f5c518"/>
       {easter && <EasterEgg onClose={() => setEaster(false)}/>}
 
       {/* ink overlay */}
@@ -432,17 +398,12 @@ export default function SubainaHome() {
 
       <div style={{
         width:"100vw", height:"100vh", overflow:"hidden",
-        background: vinylPlaying
-          ? `linear-gradient(135deg, hsl(${gradHue},70%,92%), hsl(${(gradHue + 60) % 360},60%,88%), hsl(${(gradHue + 120) % 360},70%,92%))`
-          : "#f5f0e8",
-        transition: vinylPlaying ? "none" : "background 0.8s ease",
+        background: `linear-gradient(135deg, hsl(${gradHue},70%,92%), hsl(${(gradHue + 60) % 360},60%,88%), hsl(${(gradHue + 120) % 360},70%,92%))`,
         display:"flex", flexDirection:"column",
         position:"relative",
       }}>
         <canvas ref={canvasRef} style={{ position:"absolute", inset:0, pointerEvents:"none", zIndex:0, opacity:0.65, mixBlendMode:"multiply" }}/>
-        <div style={{ position:"absolute", inset:0, pointerEvents:"none", zIndex:0, background: vinylPlaying
-          ? `radial-gradient(circle 480px at ${mouse.x*100}% ${mouse.y*100}%, hsla(${gradHue},80%,70%,0.18) 0%, transparent 70%)`
-          : `radial-gradient(circle 480px at ${mouse.x*100}% ${mouse.y*100}%, rgba(245,197,24,0.09) 0%, transparent 70%)`, transition:"background 0.08s" }}/>
+        <div style={{ position:"absolute", inset:0, pointerEvents:"none", zIndex:0, background: `radial-gradient(circle 480px at ${mouse.x*100}% ${mouse.y*100}%, hsla(${gradHue},80%,70%,0.18) 0%, transparent 70%)`, transition:"background 0.08s" }}/>
         <div style={{ position:"absolute", inset:0, pointerEvents:"none", zIndex:0, backgroundImage:"radial-gradient(circle, rgba(26,26,26,0.09) 1px, transparent 1px)", backgroundSize:"28px 28px" }}/>
         {/* left yellow bar */}
         <div style={{ position:"absolute", left:0, top:0, bottom:0, width:5, background:"#f5c518", zIndex:5 }}/>

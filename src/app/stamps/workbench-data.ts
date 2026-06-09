@@ -59,7 +59,7 @@ export const REGISTRY: StampEntry[] = [
       index: "PARSE · EXTRACT · DEPLOY · 0x01",
       brand: "RESUFLOW",
       parser: "SEMANTIC_PARSER",
-      motif: M.neural(),
+      motif: M.extract(),
       postmark: P.pmWaves(),
       wave: true,
     },

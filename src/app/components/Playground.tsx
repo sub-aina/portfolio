@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react"
+import { useNavigate } from "react-router"
 import "../../styles/playground.css"
 import "../../styles/projects-workbench.css"
 import Workbench from "../stamps/Workbench"
+import Cursor from "./Cursor"
 
 export function Playground() {
+  const navigate = useNavigate()
   const inkRef = useRef<HTMLDivElement>(null)
   const [showWorkbench, setShowWorkbench] = useState(false)
 
@@ -41,23 +44,34 @@ export function Playground() {
     return () => clearTimeout(timer)
   }, [])
 
-  if (showWorkbench) {
-    return <Workbench />
-  }
-
   return (
     <>
-      <div className="pg-ink" ref={inkRef}>
-        <div className="wrap">
-          <div className="b" />
-        </div>
-      </div>
-      <svg width="0" height="0" style={{ position: "absolute" }}>
-        <filter id="goo">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b" />
-          <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" />
-        </filter>
-      </svg>
+      <style>{`*, *::before, *::after { cursor:none !important; }`}</style>
+      <Cursor color="#f5c518" />
+      <div onClick={() => navigate('/home')} style={{
+        position:"fixed", top:16, left:16, zIndex:99999,
+        fontFamily:"'Share Tech Mono',monospace", fontSize:11,
+        background:"#1a1a1a", color:"#f5c518", border:"2px solid #f5c518",
+        padding:"6px 14px", letterSpacing:"0.1em", cursor:"none",
+        boxShadow:"3px 3px 0 #f5c518",
+      }}>← BACK</div>
+      {showWorkbench ? (
+        <Workbench />
+      ) : (
+        <>
+          <div className="pg-ink" ref={inkRef}>
+            <div className="wrap">
+              <div className="b" />
+            </div>
+          </div>
+          <svg width="0" height="0" style={{ position: "absolute" }}>
+            <filter id="goo">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b" />
+              <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" />
+            </filter>
+          </svg>
+        </>
+      )}
     </>
   )
 }
