@@ -22,7 +22,7 @@
 }
 
 .sf-postage {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.38em;
   text-indent: 0.38em;
@@ -36,7 +36,7 @@
 .sf-denom {
   font-family: "Archivo", "DM Serif Display", serif;
   font-weight: 900;
-  font-size: 42px;
+  font-size: 46px;
   line-height: 0.88;
   letter-spacing: -0.01em;
   color: var(--ink);
@@ -47,7 +47,7 @@
 }
 
 .sf-unit {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   font-family: "JetBrains Mono", monospace;
   opacity: 0.85;
@@ -85,7 +85,7 @@
 /* ── ticks ── */
 .sf-ticks {
   text-align: center;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.38em;
   text-indent: 0.38em;
@@ -114,11 +114,12 @@
   text-transform: uppercase;
   color: var(--canvas);
   white-space: nowrap;
+  font-size:clamp(18px,3.2vw,46px);
 }
 
 .sf-sub {
   margin-top: 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;

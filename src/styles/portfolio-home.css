@@ -1,0 +1,145 @@
+/* ── PortfolioHome Responsive Layout ── */
+
+.ph-main {
+  flex: 1;
+  display: flex;
+  gap: 0;
+  padding-left: 32px;
+  padding-right: 28px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.ph-left {
+  flex: 0 0 52%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 40px;
+  border-right: 1.5px solid rgba(26,26,26,0.08);
+}
+
+.ph-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 28px;
+}
+
+.ph-cards {
+  display: flex;
+  gap: 10px;
+  height: 230px;
+}
+
+.ph-topbar {
+  flex-shrink: 0;
+  height: 42px;
+  border-bottom: 1.5px solid rgba(26,26,26,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 32px;
+  padding-right: 28px;
+  z-index: 10;
+}
+
+.ph-topbar-email { display: inline; }
+.ph-topbar-clock { display: inline; }
+
+.ph-stats { display: flex; gap: 8px; }
+
+.ph-ticker {
+  flex-shrink: 0;
+  height: 30px;
+  border-top: 1.5px solid rgba(26,26,26,0.1);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* ── Tablet Landscape (≤1024px) ── */
+@media (max-width: 1024px) {
+  .ph-left {
+    flex: 0 0 44%;
+    padding-right: 24px;
+  }
+  .ph-right {
+    padding-left: 20px;
+  }
+  .ph-cards {
+    height: 190px;
+    gap: 8px;
+  }
+}
+
+/* ── Tablet Portrait (≤768px) ── */
+@media (max-width: 768px) {
+  .ph-main {
+    flex-direction: column;
+    padding: 16px 14px;
+    gap: 16px;
+    overflow-y: auto;
+  }
+
+  .ph-left {
+    flex: none;
+    width: 100%;
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1.5px solid rgba(26,26,26,0.08);
+    padding-bottom: 16px;
+    justify-content: flex-start;
+  }
+
+  .ph-right {
+    padding-left: 0;
+    justify-content: flex-start;
+  }
+
+  .ph-cards {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .ph-topbar {
+    padding-left: 14px;
+    padding-right: 14px;
+    height: 38px;
+  }
+
+  .ph-topbar-email { display: none; }
+  .ph-topbar-clock { display: none; }
+
+  .ph-stats { display: none; }
+  .ph-vinyl { bottom: 70px !important; left: 12px !important; transform: scale(0.82) !important; transform-origin: bottom left !important; }
+  .ph-terminal-btn { padding: 10px 14px !important; bottom: 16px !important; right: 14px !important; }
+  .ph-terminal-btn span:last-child { display: none; }
+}
+
+/* ── Phone (≤480px) ── */
+@media (max-width: 480px) {
+  .ph-main {
+    padding: 10px 10px;
+    gap: 12px;
+  }
+  .ph-left {
+    padding-bottom: 12px;
+  }
+  .ph-right {
+    gap: 8px;
+  }
+  .ph-cards {
+    gap: 8px;
+  }
+  .ph-topbar {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .ph-ticker {
+    height: 24px;
+  }
+}

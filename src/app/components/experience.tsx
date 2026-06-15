@@ -93,7 +93,7 @@ function TitleBar({ title, onClose, onMinimize, onMaximize, active }) {
           : "#808080",
         color: "#fff",
         fontFamily: "'Courier New', monospace",
-        fontSize: "14px",
+        fontSize: "16px",
         fontWeight: "bold",
         padding: "3px 4px",
         display: "flex",
@@ -144,7 +144,7 @@ const btnStyle = {
   background: "#c0c0c0",
   border: "1.5px solid #000",
   color: "#000",
-  fontSize: "12px",
+  fontSize: "14px",
   fontFamily: "monospace",
   display: "flex",
   alignItems: "center",
@@ -197,7 +197,7 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
           background: "#c0c0c0",
           borderBottom: "1.5px solid #808080",
           padding: "3px 8px",
-          fontSize: 13,
+          fontSize: 15,
           display: "flex",
           gap: 18,
           color: "#000",
@@ -219,7 +219,7 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
           background: "#fff",
           padding: "16px 18px",
           color: "#000",
-          fontSize: 14,
+          fontSize: 16,
           lineHeight: 1.7,
           maxHeight: 420,
           overflowY: "auto",
@@ -239,7 +239,7 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
             marginBottom: 12,
             paddingTop: 6,
             color: "#555",
-            fontSize: 13,
+            fontSize: 14,
           }}
         >
           {"─".repeat(60)}
@@ -259,7 +259,7 @@ function NotepadWindow({ folder, zIndex, onClose, onFocus, offsetIndex }) {
           background: "#c0c0c0",
           borderTop: "1.5px solid #808080",
           padding: "3px 10px",
-          fontSize: 12,
+          fontSize: 14,
           color: "#444",
           display: "flex",
           justifyContent: "space-between",
@@ -310,7 +310,7 @@ function DarkGrid({ onClick }) {
           style={{
             fontFamily: "'Courier New', monospace",
             color: "#0e7c7b",
-            fontSize: 11,
+            fontSize: 13,
             letterSpacing: 4,
             marginBottom: 16,
             opacity: 0.7,
@@ -322,7 +322,7 @@ function DarkGrid({ onClick }) {
           style={{
             fontFamily: "'Courier New', monospace",
             color: "#e0e0e0",
-            fontSize: 28,
+            fontSize: 32,
             fontWeight: "bold",
             letterSpacing: 2,
             marginBottom: 8,
@@ -336,7 +336,7 @@ function DarkGrid({ onClick }) {
           style={{
             fontFamily: "'Courier New', monospace",
             color: "#0e7c7b",
-            fontSize: 13,
+            fontSize: 15,
             marginTop: 24,
             letterSpacing: 2,
           }}
@@ -451,16 +451,18 @@ export default function RetroExperience() {
 @keyframes blobspin {
   to { transform: rotate(360deg); }
 }
+@media (max-width:768px){
+  .exp-folder-grid { gap:20px !important; padding:18px 16px !important; }
+  .exp-sidepanel { width:100px !important; padding:10px !important; font-size:12px !important; }
+  .exp-sidepanel svg { transform:scale(0.8); }
+}
+@media (max-width:480px){
+  .exp-folder-grid { gap:14px !important; padding:12px 10px !important; }
+  .exp-sidepanel { display:none !important; }
+}
 `}</style>
 
       <Cursor color="#a8e6cf" />
-      <div onClick={() => navigate('/home')} style={{
-        position:"fixed", top:16, left:16, zIndex:99999,
-        fontFamily:"'Courier New',monospace", fontSize:11,
-        background:"#000080", color:"#fff", border:"2px solid #000",
-        padding:"6px 14px", letterSpacing:"0.1em", cursor:"pointer",
-        boxShadow:"3px 3px 0 #000",
-      }}>← BACK</div>
       {/* Gooey ink transition */}
       <div className="exp-ink" ref={inkRef}>
         <div className="wrap">
@@ -517,7 +519,7 @@ export default function RetroExperience() {
                       background: "linear-gradient(to right, #000080, #1084d0)",
                       color: "#fff",
                       fontFamily: "'Courier New', monospace",
-                      fontSize: 15,
+                      fontSize: 17,
                       fontWeight: "bold",
                       padding: "5px 8px",
                       display: "flex",
@@ -543,7 +545,7 @@ export default function RetroExperience() {
                   background: "#c0c0c0",
                   borderBottom: "1.5px solid #808080",
                   padding: "3px 10px",
-                  fontSize: 14,
+                  fontSize: 16,
                   display: "flex",
                   gap: 0,
                   position: "relative",
@@ -561,7 +563,7 @@ export default function RetroExperience() {
                         border: "none",
                         padding: "3px 12px",
                         fontFamily: "inherit",
-                        fontSize: 14,
+                        fontSize: 16,
                         cursor: "pointer",
                       }}
                     >
@@ -578,7 +580,7 @@ export default function RetroExperience() {
                           boxShadow: "2px 2px 0 #000",
                           zIndex: 999,
                           minWidth: 120,
-                          fontSize: 12,
+                          fontSize: 14,
                         }}
                       >
                         {["Open", "Close", "Exit"].map((opt) => (
@@ -589,9 +591,9 @@ export default function RetroExperience() {
                               if (opt === "Exit") setShowContent(false);
                             }}
                             style={{
-                              padding: "5px 14px",
-                              cursor: "pointer",
-                              fontSize: 13,
+                            padding: "5px 14px",
+                            cursor: "pointer",
+                            fontSize: 14,
                             }}
                             onMouseEnter={(e) => {
                               e.target.style.background = "#000080";
@@ -629,7 +631,7 @@ export default function RetroExperience() {
                       background: "linear-gradient(to right,#5a8db0,#7ab0d0)",
                       color: "#fff",
                       fontFamily: "'Courier New', monospace",
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: "bold",
                       textAlign: "center",
                       padding: "3px",
@@ -642,6 +644,7 @@ export default function RetroExperience() {
 
                   {/* Folder grid */}
                   <div
+                    className="exp-folder-grid"
                     style={{
                       display: "flex",
                       gap: 32,
@@ -669,7 +672,7 @@ export default function RetroExperience() {
                         <span
                           style={{
                             fontFamily: "'Courier New', monospace",
-                            fontSize: 12,
+                            fontSize: 14,
                             textAlign: "center",
                             lineHeight: 1.4,
                             wordBreak: "break-all",
@@ -691,6 +694,7 @@ export default function RetroExperience() {
 
                 {/* Side panel (cream) */}
                 <div
+                  className="exp-sidepanel"
                   style={{
                     width: 140,
                     background: "#f5f0d8",
@@ -700,7 +704,7 @@ export default function RetroExperience() {
                     alignItems: "center",
                     padding: 14,
                     gap: 12,
-                    fontSize: 12,
+                    fontSize: 14,
                     color: "#555",
                     fontFamily: "'Courier New', monospace",
                   }}
@@ -717,7 +721,7 @@ export default function RetroExperience() {
                       textAlign: "center",
                     }}
                   >
-                    <div style={{ fontSize: 12 }}>{openWindows.length} file(s) open</div>
+                    <div style={{ fontSize: 14 }}>{openWindows.length} file(s) open</div>
                   </div>
                 </div>
               </div>
@@ -728,7 +732,7 @@ export default function RetroExperience() {
                   background: "#c0c0c0",
                   borderTop: "1.5px solid #808080",
                   padding: "4px 12px",
-                  fontSize: 13,
+                  fontSize: 15,
                   display: "flex",
                   justifyContent: "space-between",
                   color: "#333",

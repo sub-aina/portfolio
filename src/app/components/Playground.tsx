@@ -48,13 +48,6 @@ export function Playground() {
     <>
       <style>{`*, *::before, *::after { cursor:none !important; }`}</style>
       <Cursor color="#f5c518" />
-      <div onClick={() => navigate('/home')} style={{
-        position:"fixed", top:16, left:16, zIndex:99999,
-        fontFamily:"'Share Tech Mono',monospace", fontSize:11,
-        background:"#1a1a1a", color:"#f5c518", border:"2px solid #f5c518",
-        padding:"6px 14px", letterSpacing:"0.1em", cursor:"none",
-        boxShadow:"3px 3px 0 #f5c518",
-      }}>← BACK</div>
       {showWorkbench ? (
         <Workbench />
       ) : (

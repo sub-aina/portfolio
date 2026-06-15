@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
+import "../../styles/portfolio-home.css"
 import Cursor from "./Cursor";
+// import resumePdf from "@/assets/resume.pdf";
 
 /* ── clock ── */
 function Clock() {
@@ -32,7 +34,7 @@ function VinylPlayer({ playing, onToggle }: { playing: boolean; onToggle: () => 
     else audioRef.current.pause();
   }, [playing]);
   return (
-    <div style={{
+    <div className="ph-vinyl" style={{
       position:"absolute", bottom:34, left:32, zIndex:20,
       display:"flex", alignItems:"center", gap:18,
     }}>
@@ -46,12 +48,12 @@ function VinylPlayer({ playing, onToggle }: { playing: boolean; onToggle: () => 
         <img src="/assets/vinyl.jpeg" alt="vinyl" style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }}/>
       </div>
       <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
-        <span style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.35)", letterSpacing:"0.12em" }}>♪ NOW PLAYING</span>
-        <span style={{ ...mono, fontSize:14, color:"#1a1a1a", letterSpacing:"0.03em", fontWeight:700 }}>{track.title}</span>
-        <span style={{ ...mono, fontSize:11, color:"rgba(26,26,26,0.45)" }}>{track.artist}</span>
+        <span style={{ ...mono, fontSize:13, color:"rgba(26,26,26,0.35)", letterSpacing:"0.12em" }}>♪ NOW PLAYING</span>
+        <span style={{ ...mono, fontSize:16, color:"#1a1a1a", letterSpacing:"0.03em", fontWeight:700 }}>{track.title}</span>
+        <span style={{ ...mono, fontSize:14, color:"rgba(26,26,26,0.45)" }}>{track.artist}</span>
         <div style={{ display:"flex", alignItems:"center", gap:8, marginTop:4 }}>
           <button onClick={onToggle} style={{
-            ...mono, fontSize:12, background:"#1a1a1a", color:"#f5f0e8", border:"none",
+            ...mono, fontSize:14, background:"#1a1a1a", color:"#f5f0e8", border:"none",
             padding:"6px 14px", cursor:"none", letterSpacing:"0.08em",
           }}>{playing ? "⏸" : "▶"}</button>
           <div style={{ flex:1, height:4, background:"rgba(26,26,26,0.1)", borderRadius:2, position:"relative", width:90 }}>
@@ -132,8 +134,8 @@ function Card({ num, label, desc, img, accent, tag, href, delay, onNavigate }: {
       }}>
         <div style={{ position:"absolute", right:10, bottom:-8, ...pixel, fontSize:60, color:"rgba(26,26,26,0.04)", lineHeight:1, userSelect:"none" }}>{num}</div>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
-          <span style={{ ...mono, fontSize:8, color:"rgba(26,26,26,0.3)", letterSpacing:"0.2em" }}>{num} //</span>
-          <span style={{ ...mono, fontSize:7.5, background:"#1a1a1a", color: hov ? accent : "#fffdf5", padding:"2px 6px", letterSpacing:"0.12em" }}>{tag}</span>
+          <span style={{ ...mono, fontSize:11, color:"rgba(26,26,26,0.3)", letterSpacing:"0.2em" }}>{num} //</span>
+          <span style={{ ...mono, fontSize:10, background:"#1a1a1a", color: hov ? accent : "#fffdf5", padding:"2px 6px", letterSpacing:"0.12em" }}>{tag}</span>
         </div>
         <div style={{ display:"flex", justifyContent:"center", alignItems:"center", height:80, overflow:"hidden" }}>
           <img src={img} alt={label}
@@ -381,7 +383,7 @@ export default function SubainaHome() {
       </svg>
 
       {/* terminal toggle button */}
-      <button onClick={() => setEaster(v => !v)} style={{
+      <button className="ph-terminal-btn" onClick={() => setEaster(v => !v)} style={{
         position:"fixed", bottom:28, right:28, zIndex:9000,
         display:"flex", alignItems:"center", gap:10,
         background:"#1a1a1a", border:"2.5px solid #f5c518",
@@ -409,25 +411,24 @@ export default function SubainaHome() {
         <div style={{ position:"absolute", left:0, top:0, bottom:0, width:5, background:"#f5c518", zIndex:5 }}/>
 
         {/* ── TOP BAR ── */}
-        <div style={{ flexShrink:0, height:42, borderBottom:"1.5px solid rgba(26,26,26,0.1)", display:"flex", alignItems:"center", justifyContent:"space-between", paddingLeft:32, paddingRight:28, zIndex:10, animation:"fadein 0.4s ease both" }}>
-          <div style={{ display:"flex", alignItems:"center", gap:20 }}>
-            <span style={{ ...pixel, fontSize:10, color:"#1a1a1a", letterSpacing:"0.1em" }}>SM</span>
-            <div style={{ width:1, height:14, background:"rgba(26,26,26,0.15)" }}/>
-           
-            <a href="/resume.pdf" download style={{ ...mono, fontSize:9, color:"#1a1a1a", letterSpacing:"0.08em", textDecoration:"none", fontWeight:700, background:"#f5c518", border:"1.5px solid #1a1a1a", padding:"3px 10px", boxShadow:"2px 2px 0 #1a1a1a" }}>📄 RESUME</a>
-          </div>
-          <div style={{ display:"flex", alignItems:"center", gap:14 }}>
-            <span style={{ ...mono, fontSize:12, color:"rgba(26,26,26,0.55)" }}>subainamonib3@gmail.com</span>
-            <div style={{ width:1, height:14, background:"rgba(26,26,26,0.15)" }}/>
-            <span style={{ ...pixel, fontSize:7, color:"#1a1a1a", letterSpacing:"0.05em" }}><Clock/></span>
-          </div>
-        </div>
+       <div className="ph-topbar" style={{ animation:"fadein 0.4s ease both" }}>
+  <div style={{ display:"flex", alignItems:"center", gap:20 }}>
+    <span style={{ ...pixel, fontSize:10, color:"#1a1a1a", letterSpacing:"0.1em" }}>SM</span>
+    <div style={{ width:1, height:14, background:"rgba(26,26,26,0.15)" }}/>
+    <div onClick={() => { const a = document.createElement("a"); a.href = "/resume.pdf"; a.download = "Subaina_Munib_Resume.pdf"; document.body.appendChild(a); a.click(); document.body.removeChild(a); }} style={{ ...mono, fontSize:12, color:"#1a1a1a", letterSpacing:"0.08em", textDecoration:"none", fontWeight:700, background:"#f5c518", border:"1.5px solid #1a1a1a", padding:"3px 10px", boxShadow:"2px 2px 0 #1a1a1a", cursor:"none" }}>📄 RESUME</div>
+  </div>
+  <div style={{ display:"flex", alignItems:"center", gap:14 }}>
+    <span className="ph-topbar-email" style={{ ...mono, fontSize:12, color:"rgba(26,26,26,0.55)" }}>subainamonib3@gmail.com</span>
+    <div className="ph-topbar-clock" style={{ width:1, height:14, background:"rgba(26,26,26,0.15)" }}/>
+    <span className="ph-topbar-clock" style={{ ...pixel, fontSize:7, color:"#1a1a1a", letterSpacing:"0.05em" }}><Clock/></span>
+  </div>
+</div>
 
         {/* ── MAIN ── */}
-        <div style={{ flex:1, display:"flex", gap:0, paddingLeft:32, paddingRight:28, zIndex:10, overflow:"hidden" }}>
+        <div className="ph-main">
 
           {/* LEFT */}
-          <div style={{ flex:"0 0 52%", display:"flex", flexDirection:"column", justifyContent:"center", paddingRight:40, borderRight:"1.5px solid rgba(26,26,26,0.08)", gap:0 }}>
+          <div className="ph-left">
             <div style={{ ...pixel, fontSize:14, color:"#1a1a1a", letterSpacing:"0.1em", marginBottom:8, animation:"fadein 0.4s ease 0.1s both" }}>
               SUBAINA MUNIB
             </div>
@@ -466,16 +467,16 @@ export default function SubainaHome() {
           </div>
 
           {/* RIGHT */}
-          <div style={{ flex:1, display:"flex", flexDirection:"column", justifyContent:"center", paddingLeft:28, gap:10 }}>
+          <div className="ph-right">
             <div style={{ ...mono, fontSize:11, color:"rgba(26,26,26,0.55)", letterSpacing:"0.3em", marginBottom:2, animation:"fadein 0.4s ease 0.5s both" }}>
               — SELECT A SECTION
             </div>
-            <div style={{ display:"flex", gap:10, height:230 }}>
+            <div className="ph-cards">
               {CARDS.map(c => <Card key={c.num} {...c} onNavigate={handleNavigate}/>)}
             </div>
 
             {/* mini stats row */}
-            <div style={{ display:"flex", gap:8, animation:"fadein 0.4s ease 0.9s both" }}>
+            <div className="ph-stats" style={{ animation:"fadein 0.4s ease 0.9s both" }}>
               {[
                 { v:"10+",l:"TECH STACK"  },
                 { v:"'27",l:"GRAD YEAR"   },
@@ -503,7 +504,7 @@ export default function SubainaHome() {
 
         {/* ── BOTTOM TICKER ── */}
         <VinylPlayer playing={vinylPlaying} onToggle={() => setVinylPlaying(v => !v)}/>
-        <div style={{ flexShrink:0, height:30, borderTop:"1.5px solid rgba(26,26,26,0.1)", display:"flex", alignItems:"center", overflow:"hidden", zIndex:10, animation:"fadein 0.4s ease 0.5s both" }}>
+        <div className="ph-ticker" style={{ animation:"fadein 0.4s ease 0.5s both" }}>
           <div style={{ display:"flex", whiteSpace:"nowrap", animation:"marquee 30s linear infinite" }}>
             {Array.from({length:2}).map((_,j) => (
               <span key={j} style={{ ...mono, fontSize:10, color:"rgba(26,26,26,0.45)", letterSpacing:"0.12em" }}>

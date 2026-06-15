@@ -37,7 +37,7 @@
 }
 
 .pw-info-kicker {
-  font-size:11px;
+  font-size:14px;
   font-weight:600;
   letter-spacing:.34em;
   color:var(--ink-500);
@@ -79,7 +79,7 @@
 }
 
 .pw-reg-log {
-  font-size:14.5px;
+  font-size:16px;
   line-height:1.75;
   color:var(--ink-700);
   max-width:34ch;
@@ -91,7 +91,7 @@
 
 .pw-reg-meta {
   margin-top:46px;
-  font-size:11px;
+  font-size:13px;
   letter-spacing:.22em;
   color:var(--ink-300);
   display:flex;
@@ -131,7 +131,7 @@
 }
 
 .pw-dossier .pw-crumb {
-  font-size:10px;
+  font-size:13px;
   letter-spacing:.22em;
   color:var(--ink-500);
   display:flex;
@@ -163,7 +163,7 @@
 }
 
 .pw-dossier .pw-tagline {
-  font-size:14.5px;
+  font-size:16px;
   line-height:1.65;
   color:var(--ink-700);
   max-width:38ch;
@@ -178,7 +178,7 @@
 }
 
 .pw-chip {
-  font-size:10px;
+  font-size:12px;
   font-weight:600;
   letter-spacing:.12em;
   text-transform:uppercase;
@@ -190,7 +190,7 @@
 }
 
 .pw-feat-label {
-  font-size:10px;
+  font-size:12px;
   font-weight:600;
   letter-spacing:.28em;
   color:var(--ink-300);
@@ -210,7 +210,7 @@
   display:flex;
   gap:13px;
   align-items:flex-start;
-  font-size:13.5px;
+  font-size:15px;
   line-height:1.5;
   color:var(--ink-700);
   max-width:40ch;
@@ -231,7 +231,7 @@
   background:transparent;
   color:var(--ink-900);
   font-family:"Share Tech Mono", monospace;
-  font-size:12px;
+  font-size:14px;
   font-weight:600;
   letter-spacing:.06em;
   padding:10px 18px;
@@ -280,7 +280,7 @@
   display:flex;
   justify-content:space-between;
   align-items:center;
-  font-size:10.5px;
+  font-size:12px;
   letter-spacing:.2em;
   color:var(--ink-300);
   padding-top:20px;
@@ -339,7 +339,7 @@
 
 .pw-tool {
   pointer-events:auto;
-  font-size:12px;
+  font-size:14px;
   font-weight:500;
   letter-spacing:.04em;
   color:var(--ink-700);
@@ -411,6 +411,7 @@
   position:absolute;
   inset:0;
   z-index:10;
+  touch-action:none;
 }
 
 .pw-stamp-wrap {
@@ -630,7 +631,7 @@
   display:flex;
   justify-content:space-between;
   align-items:center;
-  font-size:10.5px;
+  font-size:13px;
   letter-spacing:.22em;
   color:var(--ink-300);
   pointer-events:none;
@@ -652,5 +653,267 @@
     flex-basis:40%;
     max-width:40%;
     padding:40px 34px;
+  }
+}
+
+/* ── Mobile layout (stacked info + tappable grid) ── */
+.pw-mobile-app {
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  background:var(--panel);
+}
+
+.pw-mobile-head {
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px 8px;
+  border-bottom:1px solid var(--hair);
+}
+
+.pw-mobile-head .pw-sq {
+  width:7px;
+  height:7px;
+  background:var(--accent);
+  display:inline-block;
+  flex-shrink:0;
+}
+
+.pw-mobile-head-label {
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.34em;
+  color:var(--ink-500);
+}
+
+.pw-mobile-head-count {
+  margin-left:auto;
+  font-size:11px;
+  letter-spacing:.2em;
+  color:var(--ink-300);
+}
+
+.pw-mobile-registry {
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  padding:8px 16px 10px;
+  border-bottom:1px solid var(--hair);
+  flex:none;
+}
+
+.pw-mobile-reg-title {
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  color:var(--ink-900);
+  font-family:"DM Serif Display",serif;
+}
+
+.pw-mobile-reg-sub {
+  font-size:11px;
+  letter-spacing:.15em;
+  color:var(--ink-300);
+}
+
+/* ── Mobile modal overlay ── */
+.pw-mobile-overlay {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:16px;
+  animation:pw-fadein .2s ease;
+}
+
+.pw-mobile-modal {
+  background:var(--panel);
+  border:1.5px solid var(--ink-900);
+  border-radius:8px;
+  padding:24px 20px 20px;
+  max-height:70vh;
+  width:100%;
+  max-width:480px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  position:relative;
+  animation:pw-slideup .25s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 8px 40px rgba(0,0,0,.25);
+}
+
+.pw-mobile-close {
+  position:absolute;
+  top:8px;
+  right:8px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:none;
+  background:var(--ink-900);
+  color:var(--panel);
+  font-size:16px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+.pw-mobile-modal .pw-dossier {
+  display:flex;
+  flex-direction:column;
+}
+
+.pw-mobile-modal .pw-dossier h1 {
+  font-size:clamp(22px,5vw,32px);
+  padding-right:28px;
+}
+
+.pw-mobile-modal .pw-dossier .pw-tagline {
+  font-size:14px;
+}
+
+.pw-mobile-modal .pw-dossier .pw-crumb {
+  font-size:11px;
+  margin-bottom:14px;
+}
+
+.pw-mobile-modal .pw-feats li {
+  font-size:13px;
+}
+
+.pw-mobile-modal .pw-gh {
+  font-size:12px;
+  padding:8px 14px;
+}
+
+@keyframes pw-fadein {
+  from{ opacity:0; }
+  to{ opacity:1; }
+}
+
+@keyframes pw-slideup {
+  from{ transform:translateY(30px); opacity:0; }
+  to{ transform:none; opacity:1; }
+}
+
+/* Grid of tappable stamps */
+.pw-mobile-grid {
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  padding:12px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  align-content:start;
+}
+
+.pw-mobile-stamp {
+  position:relative;
+  padding-bottom:133.33%;
+  cursor:pointer;
+  transition:transform .2s ease;
+  border-radius:3px;
+  overflow:hidden;
+}
+
+.pw-mobile-stamp:active {
+  transform:scale(0.96);
+}
+
+.pw-mobile-stamp.selected {
+  box-shadow:0 0 0 3px var(--accent), 0 0 16px rgba(108,76,241,.3);
+  border-radius:3px;
+}
+
+.pw-mobile-stamp-inner {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.pw-mobile-stamp-inner .pw-stamp {
+  width:100%;
+  height:100%;
+}
+
+.pw-mobile-stamp-inner .pw-perf {
+  --r:4px;
+  --g:12px;
+}
+
+.pw-mobile-stamp-inner .pw-card {
+  inset:6px;
+}
+
+.pw-mobile-stamp-inner .pw-frame {
+  inset:8px;
+}
+
+.pw-mobile-stamp-inner .sf-content {
+  inset:10px;
+}
+
+.pw-mobile-stamp-inner .sf-denom {
+  font-size:clamp(14px,3.5vw,22px);
+}
+
+.pw-mobile-stamp-inner .sf-unit {
+  font-size:clamp(8px,2vw,12px);
+}
+
+.pw-mobile-stamp-inner .sf-postage {
+  font-size:clamp(7px,1.8vw,9px);
+}
+
+.pw-mobile-stamp-inner .sf-motif {
+  width:86%;
+  height:80%;
+}
+
+.pw-mobile-stamp-inner .sf-ticks {
+  font-size:clamp(5px,1.5vw,7px);
+  padding:4px 2px 6px;
+}
+
+.pw-mobile-stamp-inner .sf-banner {
+  padding:6px 6px 8px;
+}
+
+.pw-mobile-stamp-inner .sf-name {
+  font-size:clamp(9px,2.5vw,14px);
+}
+
+.pw-mobile-stamp-inner .sf-sub {
+  font-size:clamp(6px,1.5vw,9px);
+  margin-top:2px;
+}
+
+.pw-mobile-stamp-inner .pw-art svg {
+  width:88%;
+}
+
+@media (max-width:480px){
+  .pw-mobile-head {
+    padding:8px 12px 6px;
+  }
+  .pw-mobile-head-label {
+    font-size:11px;
+  }
+  .pw-mobile-head-count {
+    font-size:10px;
+  }
+  .pw-mobile-grid {
+    gap:8px;
+    padding:8px;
   }
 }
