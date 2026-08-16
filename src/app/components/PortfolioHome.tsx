@@ -208,7 +208,7 @@ export default function PortfolioHome() {
           <div className="ph2-avatar">
             <video
               ref={avatarVideoRef}
-              src="/assets/Background_color_is_fbf_f_e.mp4"
+              src="/assets/avatar-coding.mp4"
               autoPlay muted playsInline
               className="ph2-avatar-video"
               onMouseEnter={() => {
